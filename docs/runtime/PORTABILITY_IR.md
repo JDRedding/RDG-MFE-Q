@@ -1,5 +1,3 @@
-# PORTABILITY_IR.md
-
 # RDGMFEQ Portability IR
 
 ## Purpose

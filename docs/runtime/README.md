@@ -6,5 +6,5 @@ docs/
     ├── PORTABILITY_IR.md
     ├── Q_VALIDATION_LAYER.md
     ├── TARGET_RUNTIMES.md
-    └── ONE_ARTIFACT_MANY_RUNTIMES.md\
+    └── ONE_ARTIFACT_MANY_RUNTIMES.md
  ```

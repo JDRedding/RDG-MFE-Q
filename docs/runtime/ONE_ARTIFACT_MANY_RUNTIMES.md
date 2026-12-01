@@ -1,5 +1,33 @@
 # One Artifact, Many Runtimes
 
+# Core Principle
+
+```text
+The artifact is not the runtime.
+
+The runtime is not the representation.
+
+The representation is not the portability IR.
+
+The portability IR is not the validator.
+
+Each layer has a distinct responsibility.
+```
+
+RDGMFEQ therefore adopts:
+
+```text
+One Artifact
+      ↓
+Many Representations
+      ↓
+One Portable IR
+      ↓
+Many Runtimes
+```
+
+as its fundamental architecture.
+
 ## Purpose
 
 The central claim of the RDGMFEQ runtime architecture is:
@@ -420,33 +448,3 @@ Residuals
 Return Paths
     → RDGMFEQ
 ```
-
----
-
-# Core Principle
-
-```text
-The artifact is not the runtime.
-
-The runtime is not the representation.
-
-The representation is not the portability IR.
-
-The portability IR is not the validator.
-
-Each layer has a distinct responsibility.
-```
-
-RDGMFEQ therefore adopts:
-
-```text
-One Artifact
-      ↓
-Many Representations
-      ↓
-One Portable IR
-      ↓
-Many Runtimes
-```
-
-as its fundamental architecture.

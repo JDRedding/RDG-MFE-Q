@@ -1,5 +1,19 @@
 # One Artifact, Many Runtimes
 
+## Purpose
+
+The central claim of the RDGMFEQ runtime architecture is:
+
+```text
+The artifact is primary.
+
+The runtime is secondary.
+```
+
+An artifact may be realized through multiple runtimes without ceasing to be the same artifact.
+
+The goal of the portability layer is to permit faithful transpilation between representations while preserving the underlying relational content.
+
 # Core Principle
 
 ```text
@@ -28,23 +42,9 @@ Many Runtimes
 
 as its fundamental architecture.
 
-## Purpose
-
-The central claim of the RDGMFEQ runtime architecture is:
-
-```text
-The artifact is primary.
-
-The runtime is secondary.
-```
-
-An artifact may be realized through multiple runtimes without ceasing to be the same artifact.
-
-The goal of the portability layer is to permit faithful transpilation between representations while preserving the underlying relational content.
-
 ---
 
-# Principle
+# General Principle
 
 ```text
 One Artifact

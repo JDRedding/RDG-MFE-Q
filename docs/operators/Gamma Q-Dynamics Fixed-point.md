@@ -1,5 +1,54 @@
 # Γ as a Q-Dynamics Fixed-Point Operator
 
+## Purpose
+
+This document derives the Γ operator from the SID/PED/Q dynamical system and shows that Γ-idempotence follows from fixed-point closure rather than requiring independent axiomatization.
+
+## Core Identity
+
+Let
+
+$$
+F(\mathrm{SID},\mathrm{PED}) =
+\bigl(
+Q({SID},\mathrm{PED}),
+L(Q(\mathrm{SID},\mathrm{PED}),\mathrm{PED})
+).
+$$
+
+Define the stabilization index
+
+$$
+N(R) =
+\min\{\,n \ge 0 \;|\; F^{n+1}(R)=F^n(R)\,\}.
+$$
+
+Then
+
+$$
+\Gamma(R) =
+F^{N(R)}(R).
+$$
+
+Equivalently,
+
+$$
+\Gamma(R)=R
+\iff
+F(R)=R.
+$$
+
+**Interpretation**
+
+> PED explores.  
+> Q filters.  
+> SID remembers.  
+> Γ is the stabilized result.
+
+Geometry is accumulated admissible field history.
+
+## Discussion
+
 Given the SID/PED/Q formulation, the most natural interpretation is:
 
 - **PED** explores (longitudinal field on current geometry),
@@ -7,11 +56,22 @@ Given the SID/PED/Q formulation, the most natural interpretation is:
 - **SID** retains (slow transverse geometry of persistent paths),
 - **Γ** stabilizes (asymptotic closure of the coupled loop).
 
+**Consequences**
+
 Consequently, Γ should not be introduced as an independent closure operator. Instead,
 
 $$
 \Gamma := \text{asymptotic closure induced by repeated Q-selection}.
 $$
+
+- Γ-closed ⇔ Q-stable
+- Γ-closed ⇔ $F(R)=R$
+- $\Gamma \circ \Gamma = \Gamma$
+- Geometry attractors are Γ-fixed points
+- Γ is the closure of selection under Q-dynamics
+- Γ is the finite stabilization of the SID/PED/Q loop
+- Γ compiles admissible relational history into persistent standing geometry
+
 
 ## 1. Local Update Map
 

@@ -150,7 +150,8 @@ is a fixed point of $F$.
 
 ## 3. Γ as the Stabilized Closure
 
-**Interpretation.**  
+**Interpretation.** 
+
 $\Gamma(R)$ is the first stable geometry reached under repeated PED exploration and Q filtering.
 
 This matches the intended reading exactly:
@@ -160,8 +161,7 @@ This matches the intended reading exactly:
 because
 
 $$
-\Gamma
-=
+\Gamma =
 \text{all admissible history compiled into persistent standing structure}.
 $$
 

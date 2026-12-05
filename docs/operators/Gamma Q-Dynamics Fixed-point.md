@@ -152,7 +152,7 @@ $$
 
 ## 7. Recovery of the Existing RDG Interpretation
 
-Under the present reading, “$\Gamma$-closed” means
+Under the present reading, “ $\Gamma$ -closed” means
 
 - Q-stable,  
 - SID-stable, and  

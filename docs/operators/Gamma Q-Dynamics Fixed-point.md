@@ -15,7 +15,7 @@ $$
 
 ## 1. Local Update Map
 
-Let the state at time $ t $ be
+Let the state at time $t$ be
 
 $$
 R_t := (\mathrm{SID}_t, \mathrm{PED}_t),

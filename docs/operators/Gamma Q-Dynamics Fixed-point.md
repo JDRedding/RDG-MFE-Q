@@ -136,8 +136,7 @@ $$
 Under any of the above, a stabilization index
 
 $$
-N(R)
-=
+N(R) =
 \min\{\,n \ge 0 \mid F^{n+1}(R)=F^n(R)\,\}
 $$
 

@@ -180,20 +180,20 @@ In this setting $\Gamma$ may be identified with the least-fixed-point operator (
 
 ## 5. Fixed-Point Characterization
 
-A $\Gamma$-closed object is a state $R^*$ satisfying
+A $\Gamma$-closed object is a state $R^\*$ satisfying
 
 $$
-F(R^*) = R^*
+F(R^\*) = R^\*
 \qquad\text{or equivalently}\qquad
-R^* = \Gamma(R^*).
+R^\* = \Gamma(R^\*).
 $$
 
 Expanding the fixed-point equations yields
 
 $$
 \begin{aligned}
-\mathrm{SID}^* &= Q(\mathrm{SID}^*, \mathrm{PED}^*), \\
-\mathrm{PED}^* &= L(\mathrm{SID}^*, \mathrm{PED}^*).
+\mathrm{SID}^\* &= Q(\mathrm{SID}^\*, \mathrm{PED}^\*), \\
+\mathrm{PED}^\* &= L(\mathrm{SID}^\*, \mathrm{PED}^\*).
 \end{aligned}
 $$
 

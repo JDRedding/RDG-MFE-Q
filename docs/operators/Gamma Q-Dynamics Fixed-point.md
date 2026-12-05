@@ -217,7 +217,7 @@ This follows at once from the fixed-point property (or from Knaster–Tarski).
 Let $R$ be arbitrary and set $R^\* := \Gamma(R)$. By construction $F(R^\*) = R^\*$. Applying $\Gamma$ again therefore gives
 
 $$
-\Gamma(\Gamma(R)) = \Gamma(R^*) = R^* = \Gamma(R),
+\Gamma(\Gamma(R)) = \Gamma(R^\*) = R^\* = \Gamma(R),
 $$
 
 hence

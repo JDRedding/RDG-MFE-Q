@@ -78,7 +78,7 @@ $$
 R_t := (\mathrm{SID}_t, \mathrm{PED}_t),
 $$
 
-where $\mathrm{SID}_t = G_t = (w_{AB}, w_{BC}, w_{CA})$ encodes edge weights (or openness) of the underlying triangle geometry, and $\mathrm{PED}_t = \Psi_t$ is the longitudinal field on those edges.
+where $SID_t$ = $G_t$ = ($w_{AB}$, $w_{BC}$, $w_{CA}$) encodes edge weights (or openness) of the underlying triangle geometry, and $\mathrm{PED}_t = \Psi_t$ is the longitudinal field on those edges.
 
 The dynamics are given by
 

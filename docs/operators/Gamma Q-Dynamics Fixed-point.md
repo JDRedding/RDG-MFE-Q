@@ -220,7 +220,7 @@ For each of the four candidates we solve $ F(R) = R $ and verify consistency:
 | 011       | (0,1,1) | field supported on BC–CA path | yes | yes |
 
 **Convergence test (illustrative orbits).**  
-Starting from a nearby noisy geometry (e.g., weights $ (0.8, 0.7, 0.2) $ for the 110 basin) and an arbitrary initial field, repeated application of $ F $ produces the sequence
+Starting from a nearby noisy geometry (e.g., weights $(0.8, 0.7, 0.2)$ for the 110 basin) and an arbitrary initial field, repeated application of $F$ produces the sequence
 
 $$
 \begin{align\*}

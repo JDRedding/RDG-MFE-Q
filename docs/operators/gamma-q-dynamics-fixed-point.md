@@ -102,7 +102,7 @@ In this setting $\Gamma$ may be identified with the least-fixed-point operator (
 
 ## 5. Fixed-Point Characterization
 
-A $\Gamma$-closed object is a state $ R^* $ satisfying
+A $\Gamma$-closed object is a state $ R^\* $ satisfying
 
 $$
 F(R^\*) = R^\*
@@ -114,8 +114,8 @@ Expanding the fixed-point equations yields
 
 $$
 \begin{aligned}
-\mathrm{SID}^* &= Q(\mathrm{SID}^*, \mathrm{PED}^*), \\
-\mathrm{PED}^* &= L(\mathrm{SID}^*, \mathrm{PED}^*).
+\mathrm{SID}^\* &= Q(\mathrm{SID}^\*, \mathrm{PED}^\*), \\
+\mathrm{PED}^\* &= L(\mathrm{SID}^\*, \mathrm{PED}^\*).
 \end{aligned}
 $$
 
@@ -136,10 +136,10 @@ $$
 
 This follows at once from the fixed-point property (or from Knaster–Tarski).  
 
-Let $ R $ be arbitrary and set $ R^* := \Gamma(R) $. By construction $ F(R^*) = R^* $. Applying $\Gamma$ again therefore gives
+Let $ R $ be arbitrary and set $ R^\* := \Gamma(R) $. By construction $ F(R^*) = R^\* $. Applying $\Gamma$ again therefore gives
 
 $$
-\Gamma(\Gamma(R)) = \Gamma(R^*) = R^* = \Gamma(R),
+\Gamma(\Gamma(R)) = \Gamma(R^\*) = R^\* = \Gamma(R),
 $$
 
 hence
@@ -212,7 +212,7 @@ $$
 **Fixed-point test.**  
 For each of the four candidates we solve $ F(R) = R $ and verify consistency:
 
-| Attractor | SID* | Compatible PED* | $ F(R^*) = R^* $ ? | $\Gamma(R^*) = R^*$ ? |
+| Attractor | SID* | Compatible PED* | $F(R^*) = R^\*$ ? | $\Gamma(R^*) = R^\*$ ? |
 |-----------|------|-----------------|----------------------|-------------------------|
 | 111       | (1,1,1) | uniform circulating field | yes | yes |
 | 110       | (1,1,0) | field supported on AB–BC path | yes | yes |

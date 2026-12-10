@@ -26,27 +26,31 @@ This perspective resonates with Lagrangian Coherent Structures (LCS), dynamic em
 
 The starting point of the RDG framework is a Fermat-type principle for dynamical systems. Instead of minimizing Euclidean arclength, trajectories extremize a **coherence-weighted action**.
 
-Let \( C_\Gamma(x, \dot{x}) \) denote the coherence density induced by the closure flow Γ. The action functional is defined by
-\[
+Let $C_\Gamma(x, \dot{x})$ denote the coherence density induced by the closure flow Γ. The action functional is defined by
+
+$$
 S[x] = \int_0^T C_\Gamma(x(t), \dot{x}(t)) \, dt.
-\]
-A trajectory \( x(t) \) obeys the **RDG Fermat Principle** if it satisfies \( \delta S[x] = 0 \).
+$$
+
+A trajectory $x(t)$ obeys the **RDG Fermat Principle** if it satisfies $\delta S[x] = 0$.
 
 ### Coherence-Weighted Action
 
-Let \( C_\Gamma : TP \to [0,\infty) \) be the coherence density. For an absolutely continuous curve \( x : [0,T] \to P \),
-\[
+Let $C_\Gamma : TP \to [0,\infty)$ be the coherence density. For an absolutely continuous curve $x : [0,T] \to P$,
+
+$$
 S[x] = \int_0^T C_\Gamma(x(t), \dot{x}(t)) \, dt.
-\]
-\( C_\Gamma(x, \dot{x}) \) acts as a **refractive index**: high coherence regions cause trajectories to bend toward dynamically coherent structures.
+$$
+
+$C_\Gamma(x, \dot{x})$ acts as a **refractive index**: high coherence regions cause trajectories to bend toward dynamically coherent structures.
 
 ## 3. Closure Flow Γ
 
-A closure flow is a one-parameter semigroup \( \Gamma = \{\Gamma_t\}_{t\geq 0} \) with \( \Gamma_0 = \mathrm{id} \) and \( \Gamma_{t+s} = \Gamma_t \circ \Gamma_s \), acting on the primitive state space \( P \).
+A closure flow is a one-parameter semigroup $\Gamma = \{\Gamma_t\}_{t\geq 0}$ with $\Gamma_0 = \mathrm{id}$ and $\Gamma_{t+s} = \Gamma_t \circ \Gamma_s$, acting on the primitive state space $P$.
 
 The flow Γ serves two roles:
 1. Determines dynamical connectivity.
-2. Generates the coherence density \( C_\Gamma(x, \dot{x}) \) that shapes the emergent geometry.
+2. Generates the coherence density $C_\Gamma(x, \dot{x})$ that shapes the emergent geometry.
 
 ## 4. Emergent Geometry
 
@@ -57,38 +61,40 @@ The geometry is **closure-generated**: distances, neighborhoods, and distinguish
 
 ### RDG Distance
 
-\[
+$$
 d_\Gamma(A,B) := \inf_{\substack{x(0)=A \\ x(T)=B}} \int_0^T C_\Gamma(x(t), \dot{x}(t)) \, dt
-\]
+$$
 
 A curve attaining this infimum is a **closure geodesic**.
 
 ### Closure Geodesics
 
-A curve \( \gamma : [0,T] \to P \) is a closure geodesic if it locally minimizes \( S[\gamma] \).
+A curve $\gamma : [0,T] \to P$ is a closure geodesic if it locally minimizes $S[\gamma]$.
 
 ### Euler–Lagrange Equations
 
-Assuming \( C_\Gamma \) is continuously differentiable,
-\[
+Assuming $C_\Gamma$ is continuously differentiable,
+$$
 \frac{d}{dt} \left( \frac{\partial C_\Gamma}{\partial \dot{x}} \right) - \frac{\partial C_\Gamma}{\partial x} = 0.
-\]
+$$
 
 ---
 
 ## 5. Principle: Closure-Generated Geometry
 
-**Conjecture 1 (Closure-Generated Geometry)**. Let \( \Gamma = \{\Gamma_t\}_{t\geq 0} \) be a closure flow on a primitive state space \( P \), and let \( C_\Gamma : TP \to [0,\infty) \) be the induced coherence density. Let
-\[
-S[x] = \int_0^T C_\Gamma(x(t), \dot{x}(t)) \, dt
-\]
-and let \( d_\Gamma \) be the induced distance.
+**Conjecture 1 (Closure-Generated Geometry)**. Let $\Gamma = \{\Gamma_t\}_{t\geq 0}$ be a closure flow on a primitive state space $P$, and let $C_\Gamma : TP \to [0,\infty)$ be the induced coherence density. Let
 
-Then the geometry induced by \( d_\Gamma \) faithfully represents the dynamical organization encoded by Γ:
+$$
+S[x] = \int_0^T C_\Gamma(x(t), \dot{x}(t)) \, dt
+$$
+
+and let $d_\Gamma$ be the induced distance.
+
+Then the geometry induced by $d_\Gamma$ faithfully represents the dynamical organization encoded by Γ:
 1. Coherent regions ↔ geodesically coherent regions (small RDG distance).
 2. Transport barriers and invariant manifolds ↔ regions of large RDG distance and high closure curvature.
 3. Invariant sets appear as geodesically distinguished structures.
-4. The quotient \( P / \sim_\Gamma \) inherits a well-defined geometry reflecting coarse dynamical structure.
+4. The quotient $P / \sim_\Gamma$ inherits a well-defined geometry reflecting coarse dynamical structure.
 5. The RDG geometry is stable under perturbations preserving coherent organization and agrees with LCS, transfer operators, and Conley theory where they identify robust structure.
 
 ---
@@ -96,11 +102,11 @@ Then the geometry induced by \( d_\Gamma \) faithfully represents the dynamical 
 ## 6. Prototype Closure Metric
 
 A natural prototype is the discounted trajectory separation:
-\[
+$$
 d_\Gamma(x,y) = \int_0^\infty e^{-\lambda t} \|\Gamma_t(x) - \Gamma_t(y)\| \, dt, \quad \lambda > 0.
-\]
+$$
 
-This becomes a true metric on the quotient \( P / \sim_\Gamma \).
+This becomes a true metric on the quotient $P / \sim_\Gamma$.
 
 ---
 
@@ -108,7 +114,7 @@ This becomes a true metric on the quotient \( P / \sim_\Gamma \).
 
 ### Minimal Example: Duffing Oscillator
 
-The damped Duffing system \( \ddot{x} + \delta \dot{x} - x + x^3 = 0 \) has two stable wells. Closure geodesics stay within a single well; the separatrix becomes a high-curvature barrier in RDG geometry.
+The damped Duffing system $\ddot{x} + \delta \dot{x} - x + x^3 = 0$ has two stable wells. Closure geodesics stay within a single well; the separatrix becomes a high-curvature barrier in RDG geometry.
 
 ### Double Gyre Flow
 
@@ -116,17 +122,17 @@ In the finite-time periodically forced double gyre, closure geodesics trace cohe
 
 ### Two-Attractor System
 
-The quotient geometry \( P / \sim_\Gamma \) collapses each basin of attraction to a point, with RDG distance measuring the action cost of crossing the basin boundary.
+The quotient geometry $P / \sim_\Gamma$ collapses each basin of attraction to a point, with RDG distance measuring the action cost of crossing the basin boundary.
 
 ---
 
 ## 8. Axiomatic Form of the RDG Pipeline
 
-**Axiom 1 (Closure Flow)**: Continuous semigroup \( \Gamma \) on \( P \).  
-**Axiom 2 (Coherence Density)**: \( C_\Gamma : TP \to [0,\infty) \).  
-**Axiom 3 (Action)**: \( S[x] = \int_0^T C_\Gamma(x(t),\dot{x}(t))\,dt \).  
-**Axiom 4 (Variational Principle)**: Dynamically relevant trajectories satisfy \( \delta S = 0 \).  
-**Axiom 5 (Geodesics)**: Local minimizers of \( S \).  
+**Axiom 1 (Closure Flow)**: Continuous semigroup $\Gamma$ on $P$.  
+**Axiom 2 (Coherence Density)**: $C_\Gamma : TP \to [0,\infty)$.  
+**Axiom 3 (Action)**: $S[x] = \int_0^T C_\Gamma(x(t),\dot{x}(t))\,dt$.  
+**Axiom 4 (Variational Principle)**: Dynamically relevant trajectories satisfy $\delta S = 0$.  
+**Axiom 5 (Geodesics)**: Local minimizers of $S$.  
 **Axiom 6 (RDG Distance)**: Infimum of action over connecting curves.  
 **Axiom 7 (Induced Geometry)**: Action + geodesics + distance define the geometry.
 

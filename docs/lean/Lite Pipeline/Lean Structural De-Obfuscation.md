@@ -14,6 +14,22 @@ Lean is optimized for verification.
 RDG is optimized for comprehension.
 ```
 
+The primary contribution of RDG to Lean is not theorem proving, proof compression, or proof reconstruction.
+
+Its primary contribution is:
+
+```text
+Structural De-Obfuscation.
+```
+
+By separating relational content from proof machinery, RDG enables large formal developments to be viewed through their underlying structural organization, revealing mathematical relationships that are often hidden beneath the mechanics of formal verification.
+
+```text
+Lean verifies.
+
+RDG clarifies.
+```
+
 ---
 
 ## Motivation
@@ -520,21 +536,3 @@ suppressing implementation complexity.
 ```
 
 ---
-
-## Conclusion
-
-The primary contribution of RDG to Lean is not theorem proving, proof compression, or proof reconstruction.
-
-Its primary contribution is:
-
-```text
-Structural De-Obfuscation.
-```
-
-By separating relational content from proof machinery, RDG enables large formal developments to be viewed through their underlying structural organization, revealing mathematical relationships that are often hidden beneath the mechanics of formal verification.
-
-```text
-Lean verifies.
-
-RDG clarifies.
-```

@@ -412,3 +412,87 @@ may all describe equivalent dynamic content.
 ---
 
 ## Projection Compatibility
+
+MFE is intended to operate with:
+
+```text
+RDGA
+
+SID
+
+PED
+
+Q
+
+Γ
+```
+
+through explicit projection and translation rules.
+
+---
+
+## Runtime Compatibility
+
+The long-term architecture treats MFE as portable.
+
+```text
+Artifact
+      ↓
+
+Representation
+      ↓
+
+Portability Layer
+      ↓
+
+Runtime
+```
+
+Dynamic specifications should remain transportable across runtime environments.
+
+---
+
+# Related Documentation
+
+Primary references elsewhere in the repository:
+
+```text
+docs/rdg/
+    Relational Dynamic Geometry
+
+docs/q/
+    Admissibility and Moderation
+
+docs/operators/
+    Operator Reference
+
+docs/runtime/
+    Runtime and Execution Architecture
+
+docs/lean/
+    Lean → RDGA Specifications
+```
+
+---
+
+# Current Status
+
+This directory contains working specifications, interpretation documents, and exploratory mappings related to the Momentum Flux Engine.
+
+Current emphasis includes:
+
+```text
+PED Representation
+
+Dynamic Projection
+
+Flux Modeling
+
+Interpretation Frameworks
+
+Maxwell/Quaternion Comparisons
+
+Runtime-Oriented Dynamic Systems
+```
+
+Additional formal projection specifications are expected as the RDGA → SID → PED → Q → Γ → MFE pipeline continues to mature.

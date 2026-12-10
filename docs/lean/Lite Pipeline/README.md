@@ -2,13 +2,7 @@
 
 ## Overview
 
-The Lite Pipeline provides a condensed, bidirectional view of the Lean ↔ RDG ecosystem.
-
-The forward path transforms Lean artifacts into RDG-compatible representations.
-
-The reverse path reconstructs Lean-compatible specifications from RDG representations.
-
-RDGA acts as the canonical intermediate representation (IR) between extraction, algebra construction, projection, and reconstruction layers.
+The Lite Pipeline provides a condensed, bidirectional view of the Lean ↔ RDG ecosystem. The forward path transforms Lean artifacts into RDG-compatible representations. The reverse path reconstructs Lean-compatible specifications from RDG representations. RDGA acts as the canonical intermediate representation (IR) between extraction, algebra construction, projection, and reconstruction layers.
 
 ---
 

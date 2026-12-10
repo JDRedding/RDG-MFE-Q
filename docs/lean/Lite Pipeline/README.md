@@ -393,48 +393,42 @@ $$
 Domain:
 
 $$
-dom(R)
-=
+dom(R) =
 (R\cdot R^T)\cap I_A
 $$
 
 Codomain:
 
 $$
-cod(R)
-=
+cod(R) =
 (R^T\cdot R)\cap I_B
 $$
 
 Composition:
 
 $$
-a(R\cdot S)c
-=
+a(R\cdot S)c =
 \exists b(aRb \land bSc)
 $$
 
 Kronecker:
 
 $$
-(a,c)(R\otimes S)(b,d)
-=
+(a,c)(R\otimes S)(b,d) =
 aRb \land cSd
 $$
 
 Fork:
 
 $$
-a(R\pitchfork S)(b,c)
-=
+a(R\pitchfork S)(b,c) =
 aRb \land aSc
 $$
 
 Join:
 
 $$
-(a,c)(R\curlyvee S)b
-=
+(a,c)(R\curlyvee S)b =
 aRb \land cSb
 $$
 

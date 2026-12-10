@@ -1,10 +1,10 @@
-# MFE Documentation
+# Momentum Flux Engine (MFE)
 
 ## Overview
 
 The Momentum Flux Engine (MFE) is the dynamic subsystem of the RDG-MFE-Q framework.
 
-Where RDG focuses on relational structure, MFE focuses on how relational systems evolve, transition, stabilize, propagate, and interact over time.
+While RDG focuses on relational structure, MFE focuses on transition, propagation, evaluation, persistence, and evolution across relational systems.
 
 Conceptually:
 
@@ -16,141 +16,107 @@ MFE
     defines dynamics
 
 Q
-    defines admissibility
+    determines admissibility
 ```
 
-Within the broader framework:
-
-```text
-Structure
-      ↓
-Interaction
-      ↓
-Dynamics
-      ↓
-Admissibility
-```
-
-MFE occupies the dynamics layer.
+Within the framework, MFE serves as the bridge between relational organization and evolving behavior.
 
 ---
 
-# Conceptual Role
+# Core Principle
 
-MFE provides a framework for describing:
+MFE begins from the assumption that dynamics are fundamental.
+
+Rather than treating motion as occurring within a fixed background, MFE models dynamic transitions occurring within relational structures.
 
 ```text
-Flux
+Relations
+      ↓
 
-Transition
+Structure
+      ↓
 
-Momentum
-
-Stability
-
-Propagation
-
-Accumulation
-
-Feedback
+Dynamics
+      ↓
 
 Evolution
 ```
 
-across relational systems.
-
-Rather than beginning with fixed geometry, MFE operates on relational structures and tracks how those structures evolve under dynamic processes.
+The engine is concerned with how states change, how momentum propagates, how transitions occur, and how systems maintain or lose stability over time.
 
 ---
 
-# Relationship to RDG
+# MFE Within RDG-MFE-Q
 
-The operational relationship between RDG and MFE may be viewed as:
-
-```text
-RDG
-      ↓
-Structural Configuration
-
-MFE
-      ↓
-Dynamic Behavior
-```
-
-or:
-
-```text
-RDG
-    answers:
-
-    What exists?
-
-MFE
-    answers:
-
-    What changes?
-```
-
----
-
-# Relationship to Q
-
-MFE dynamics are moderated through Q.
+The broader framework may be viewed as:
 
 ```text
 RDG
       ↓
 
-MFE
+SID
+      ↓
+
+PED
       ↓
 
 Q
+      ↓
+
+Γ
+      ↓
+
+MFE
+      ↓
+
+RME
+      ↓
+
+AUT
 ```
 
-where:
+Where:
 
 ```text
-MFE
-    proposes dynamics
+RDG
+    constructs relational structure
+
+SID
+    organizes structure and interaction
+
+PED
+    provides evaluation and dynamic slices
 
 Q
     determines admissibility
+
+Γ
+    performs transport and coarse-graining
+
+MFE
+    models dynamic evolution
+
+RME
+    models persistence and long-term behavior
+
+AUT
+    models symmetry and invariance
 ```
-
-and manages:
-
-```text
-Acceptance
-
-Rejection
-
-Moderation
-
-Residual Handling
-```
-
-of dynamic outcomes.
 
 ---
 
-# Documentation Layout
+# Documentation Contents
 
-This directory contains documents related to dynamic modeling, evaluation systems, relational flow, and interpretation mappings.
-
----
-
-## PED Layer
-
-### PED Specification
+## PED Specification
 
 ```text
 PED SPECIFICATION
 (POWER – EVALUATION – DYNAMIC SLICE)
 ```
 
-Defines the PED representation used as the dynamic projection layer associated with MFE.
+Defines the PED representation used throughout the framework.
 
-Topics include:
+Topics:
 
 ```text
 Power
@@ -159,20 +125,22 @@ Evaluation
 
 Dynamic Slice
 
-Projection Structure
+Projection Rules
 
-Interpretation Rules
+Interpretation Layer
 ```
+
+PED provides one of the primary inputs into MFE.
 
 ---
 
-### MFE–PED Specification
+## MFE–PED Specification
 
 ```text
 MFE–PED SPECIFICATION
 ```
 
-Defines the relationship between:
+Documents the relationship between:
 
 ```text
 MFE
@@ -182,48 +150,56 @@ and
 PED
 ```
 
-including translation and projection mechanisms.
+including:
+
+```text
+Projection Rules
+
+Translation Rules
+
+Dynamic Evaluation
+
+State Interpretation
+```
 
 Conceptually:
 
 ```text
-MFE
-      ⇄
 PED
+      ⇄
+MFE
 ```
 
 ---
 
-## Electromagnetic Interpretation
-
-### EMF-RDG Specification
+## EMF-RDG Specification
 
 ```text
 EMF_RDG SPECIFICATION
 (EXPECTATION)
 ```
 
-Explores interpretation mappings between:
+Explores potential correspondences between:
 
 ```text
 Electromagnetic Concepts
 
-and
+Relational Dynamic Geometry
 
-RDG-Based Relational Structures
+Momentum Flux Dynamics
 ```
 
-This document should be viewed as an interpretive specification rather than a physical claim.
+This document should be viewed as an exploratory and interpretive reference.
 
 ---
 
-### Maxwell–Quaternion ⇄ RDG–MFE Equivalence
+## Maxwell–Quaternion ⇄ RDG–MFE Equivalence
 
 ```text
 MAXWELL–QUATERNION ⇄ RDG–MFE EQUIVALENCE
 ```
 
-Investigates correspondences between:
+Examines structural correspondences between:
 
 ```text
 Quaternion Maxwell Forms
@@ -233,7 +209,7 @@ RDG Structures
 MFE Dynamics
 ```
 
-The purpose is comparative analysis and structural translation between representations.
+The focus is comparative analysis and translation of representations.
 
 ---
 
@@ -243,45 +219,45 @@ The purpose is comparative analysis and structural translation between represent
 HRT-HRU-spec.md
 ```
 
-Contains specialized modeling and subsystem definitions associated with MFE dynamics.
+Contains specialized dynamic subsystem models and related runtime-oriented concepts.
 
-Topics may include:
+Depending on revision, topics may include:
 
 ```text
-Hierarchy
+Hierarchies
 
-Transition Systems
+State Systems
 
-State Evolution
+Transition Structures
+
+Evaluation Models
 
 Runtime Interpretation
 ```
 
-depending on the current document revision.
-
 ---
 
-# Conceptual Model
+# Conceptual Dynamic Pipeline
 
-The MFE subsystem may be viewed as tracking transitions between relational states.
+MFE may be interpreted as:
 
 ```text
 State
-   ↓
+    ↓
+
+Momentum
+    ↓
 
 Flux
-   ↓
+    ↓
 
 Transition
-   ↓
+    ↓
 
 Evaluation
-   ↓
+    ↓
 
-Admissibility
-   ↓
-
-Result
+Outcome
 ```
 
 or:
@@ -290,124 +266,172 @@ or:
 Structure
       ↓
 
-Momentum
+Interaction
       ↓
 
-Flux
+Dynamics
       ↓
 
-Transition
-      ↓
-
-Outcome
+Evolution
 ```
 
 ---
 
-# MFE Within the Projection Stack
+# Relationship to PED
 
-Within the current specification architecture:
+PED supplies the evaluative and dynamic inputs used by MFE.
 
 ```text
-RDGA
-   ↓
-
-SID
-   ↓
-
 PED
-   ↓
 
-Q
-   ↓
+Power
+Evaluation
+Dynamic Slice
 
-Γ
-   ↓
+      ↓
 
 MFE
-   ↓
+```
+
+PED answers:
+
+```text
+What is being evaluated?
+```
+
+MFE answers:
+
+```text
+How does it evolve?
+```
+
+---
+
+# Relationship to Q
+
+Q operates as the admissibility layer.
+
+```text
+PED
+      ↓
+
+Q
+      ↓
+
+MFE
+```
+
+Q determines:
+
+```text
+Admissibility
+
+Moderation
+
+Boundary Enforcement
+
+Closure
+
+Reset Conditions
+```
+
+Only admissible states proceed into MFE dynamics.
+
+---
+
+# Relationship to RME
+
+MFE models local and intermediate dynamics.
+
+RME models long-term persistence.
+
+```text
+MFE
+      ↓
 
 RME
-   ↓
-
-AUT
 ```
 
-MFE receives:
+Conceptually:
 
 ```text
-Projected Structures
+MFE
+    How does the system change?
 
-Projected Evaluations
-
-Admissible Dynamics
-```
-
-and provides:
-
-```text
-Flux Models
-
-Local Transitions
-
-Dynamic Propagation
-
-Evolutionary Behavior
-```
-
-for subsequent projection into:
-
-```text
 RME
+    Does the system remain viable?
 ```
 
-and:
+---
+
+# Relationship to Runtime Architecture
+
+Within the runtime architecture:
 
 ```text
-AUT
+Artifact
+      ↓
+
+SID/PED
+
+      ↓
+
+Q Validation
+
+      ↓
+
+Γ Transport
+
+      ↓
+
+MFE
+
+      ↓
+
+Runtime Realization
 ```
 
-layers.
+MFE serves as the dynamic execution layer operating on admissible relational structures.
 
 ---
 
 # Design Principles
 
-## Dynamics are Primary Within MFE
+## Dynamics First
 
 ```text
 RDG
-    focuses on structure
+    focuses on relational structure
 
 MFE
-    focuses on dynamics
+    focuses on relational dynamics
 ```
 
-MFE is concerned with how systems evolve rather than merely how they are arranged.
+The concern is not merely what exists, but how what exists changes.
 
 ---
 
 ## Representation Independence
 
-The dynamic behavior represented by MFE should remain separable from any specific notation.
+Dynamic behavior should remain independent of notation.
 
-Examples:
+Equivalent interpretations may appear as:
 
 ```text
-Graph
-
 Geometry
 
-Matrix
+Graphs
 
-Quaternion
+Operators
 
-Operator
+Matrices
 
-Runtime Representation
+Quaternion Forms
+
+Runtime Models
 ```
 
-may all describe equivalent dynamic content.
+while representing the same underlying dynamic structure.
 
 ---
 
@@ -427,13 +451,13 @@ Q
 Γ
 ```
 
-through explicit projection and translation rules.
+through explicitly defined projections.
 
 ---
 
-## Runtime Compatibility
+## Portability
 
-The long-term architecture treats MFE as portable.
+MFE is compatible with the runtime architecture.
 
 ```text
 Artifact
@@ -448,51 +472,69 @@ Portability Layer
 Runtime
 ```
 
-Dynamic specifications should remain transportable across runtime environments.
-
----
-
-# Related Documentation
-
-Primary references elsewhere in the repository:
-
-```text
-docs/rdg/
-    Relational Dynamic Geometry
-
-docs/q/
-    Admissibility and Moderation
-
-docs/operators/
-    Operator Reference
-
-docs/runtime/
-    Runtime and Execution Architecture
-
-docs/lean/
-    Lean → RDGA Specifications
-```
+Dynamic content should remain transportable across implementations and execution environments.
 
 ---
 
 # Current Status
 
-This directory contains working specifications, interpretation documents, and exploratory mappings related to the Momentum Flux Engine.
+This directory contains foundational MFE material, exploratory mappings, dynamic models, and projection-oriented specifications.
 
 Current emphasis includes:
 
 ```text
-PED Representation
+PED
 
-Dynamic Projection
+MFE-PED Projection
 
-Flux Modeling
+Dynamic Evaluation
 
-Interpretation Frameworks
+Momentum and Flux Models
 
-Maxwell/Quaternion Comparisons
+Electromagnetic Interpretations
 
-Runtime-Oriented Dynamic Systems
+Quaternion Correspondence Studies
 ```
 
-Additional formal projection specifications are expected as the RDGA → SID → PED → Q → Γ → MFE pipeline continues to mature.
+Future work is expected to formalize:
+
+```text
+Γ → MFE Projection
+
+MFE Runtime Model
+
+MFE Bytecode Interpretation
+
+RME Projection Rules
+```
+
+---
+
+# Summary
+
+```text
+Directory:
+    docs/mfe/
+
+Role:
+    Dynamic Layer
+
+Primary Concern:
+    Evolution
+
+Inputs:
+    PED
+    Q
+    Γ
+
+Outputs:
+    MFE Dynamics
+    RME Inputs
+
+Focus:
+    Flux
+    Momentum
+    Transition
+    Evaluation
+    Persistence
+```

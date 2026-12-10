@@ -1,5 +1,5 @@
 # RDG Lean Pipeline Lite (LS-1.0)
-
+ 
 ## Purpose
 
 Transform a Lean artifact into an RDG-compatible representation while preserving structure, relations, constraints, dependencies, and dynamics.

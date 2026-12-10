@@ -1,68 +1,57 @@
-# RSE-2: Relational Skeleton AST Specification
+# RSE-2.1: Relational Skeleton AST Schema
 
 ## Abstract
 
-RSE-2 defines the canonical Abstract Syntax Tree (AST) for Relational Skeleton Extraction (RSE).
+RSE-2.1 defines the canonical intermediate representation (IR) used between Relational Skeleton Extraction (RSE) and Relational Dynamic Geometry Algebra (RDGA) construction.
 
-The purpose of RSE-2 is to provide a stable intermediate representation between Lean 4 source artifacts and RDGA construction.
-
-RSE-2 serves as the canonical internal representation for:
+The purpose of RSE-2.1 is to:
 
 ```text
-Lean
-   ↓
-RSE-1 Extraction
-   ↓
-RSE-2 AST
-   ↓
-RDGA
-   ↓
-SID
-   ↓
-PED
-   ↓
-Q
-   ↓
-Γ
-   ↓
-MFE
-   ↓
-RME
-   ↓
-AUT
+1. Normalize Lean artifacts.
+
+2. Preserve relational structure.
+
+3. Separate structural content from proof machinery.
+
+4. Provide a stable target for RDGA construction.
+
+5. Provide projection inputs for:
+   SID → PED → Q → Γ → MFE → RME → AUT
 ```
 
-The AST is designed to preserve relational content while isolating proof-specific artifacts.
+RSE-2.1 functions as the canonical Lean-to-RDGA interchange format.
 
 ---
 
-# Design Goals
-
-The RSE-2 AST shall:
+# Position in the Pipeline
 
 ```text
-1. Preserve structural content.
-
-2. Preserve relational content.
-
-3. Preserve dependency structure.
-
-4. Preserve recursion and closure information.
-
-5. Remain independent of proof tactics.
-
-6. Serve as a stable RDGA construction target.
+Lean Artifact
+       ↓
+     RSE-1
+       ↓
+     RSE-2.1
+       ↓
+      RDGA
+       ↓
+      SID
+       ↓
+      PED
+       ↓
+       Q
+       ↓
+       Γ
+       ↓
+      MFE
+       ↓
+      RME
+       ↓
+      AUT
 ```
 
 ---
 
-# AST Root
-
-```text
-RelationalSkeleton
-```
-
-Formal definition:
+# Root Schema
 
 ```text
 RelationalSkeleton
@@ -74,13 +63,11 @@ RelationalSkeleton
  Constraints,
  Dependencies,
  ProofWitnesses,
- Dynamics
+ Dyn
 )
 ```
 
----
-
-# Global Variables
+Variables:
 
 ```text
 L    = Lean Artifact
@@ -97,49 +84,49 @@ D    = Dependency Set
 
 W    = Proof Witness Set
 
-Δ    = Dynamics Set
+Dyn  = Dynamics Set
 ```
 
 ---
 
-# Object Node
+# Object Schema
 
 ## Definition
 
-```text
-Object
-```
-
-Represents an extracted Lean object.
+Objects represent extracted Lean entities.
 
 Sources:
 
 ```lean
 Type
-
 structure
-
 inductive
-
 class
+constant
 ```
 
 ---
 
-## Schema
+## Object
 
 ```text
 Object
 
-id          : Identifier
+id                  : ObjectId
 
-name        : String
+name                : String
 
-kind        : ObjectKind
+kind                : ObjectKind
 
-source      : LeanName
+source              : LeanName
 
-attributes  : AttributeSet
+attributes          : AttributeSet
+
+left                : ObjectId?
+
+right               : ObjectId?
+
+kroneckerCandidate  : Bool
 ```
 
 ---
@@ -156,39 +143,52 @@ Inductive
 Class
 
 Constant
+
+Product
 ```
 
 ---
 
-## Example
+## Product Objects
 
 Lean:
 
 ```lean
-structure Point
+A × B
 ```
 
-AST:
+produces:
 
 ```text
 Object
 (
- id     = Point,
- kind   = Structure
+ id = A×B,
+
+ kind = Product,
+
+ left = A,
+
+ right = B,
+
+ kroneckerCandidate = true
 )
+```
+
+Interpretation:
+
+```text
+Candidate RDGA Product Space
+
+Potential Kronecker Object
 ```
 
 ---
 
-# Relation Node
+# Relation Schema
 
 ## Definition
 
-```text
-Relation
-```
-
-Represents predicates and relational declarations.
+Relations represent predicates and relational declarations.
 
 Sources:
 
@@ -196,68 +196,63 @@ Sources:
 A → B → Prop
 
 inductive relations
+
+logical predicates
 ```
 
 ---
 
-## Schema
+## Relation
 
 ```text
 Relation
 
-id          : Identifier
+id                  : RelationId
 
-name        : String
+name                : String
 
-domain      : DomainSet
+domain              : Set ObjectId
 
-codomain    : CodomainSet
+codomain            : Set ObjectId
 
-arity       : Nat
+arity               : Nat
 
-source      : LeanName
+source              : LeanName
+
+properties          : RelationPropertySet
 ```
 
 ---
 
-## RDGA Interpretation
+## Relation Properties
+
+```text
+Symmetric
+
+Reflexive
+
+Transitive
+
+Equivalence
+
+Unknown
+```
+
+---
+
+## RDGA Form
 
 ```math
-R ⊆ A × B
+R \subseteq A \times B
 ```
 
 ---
 
-## Example
-
-Lean:
-
-```lean
-step : Node → Node → Prop
-```
-
-AST:
-
-```text
-Relation
-(
- id       = step,
- domain   = Node,
- codomain = Node
-)
-```
-
----
-
-# Mapping Node
+# Mapping Schema
 
 ## Definition
 
-```text
-Mapping
-```
-
-Represents Lean functions.
+Mappings represent Lean functions.
 
 Sources:
 
@@ -267,53 +262,81 @@ f : A → B
 
 ---
 
-## Schema
+## Mapping
 
 ```text
 Mapping
 
-id          : Identifier
+id                  : MappingId
 
-name        : String
+name                : String
 
-domain      : Object
+domain              : ObjectId
 
-codomain    : Object
+codomain            : ObjectId
 
-total       : Bool
+properties          : MappingPropertySet
 
-injective   : Bool
-
-surjective  : Bool
-
-bijective   : Bool
+source              : LeanName
 ```
 
 ---
 
-## RDGA Interpretation
+## MappingProperty
 
-```math
-f ⊆ A × B
-```
+```text
+Unknown
 
-Mapping candidate:
+ProvablyTotal
 
-```math
-f^T · f ⊆ I_A
+ProvablyInjective
+
+ProvablySurjective
+
+ProvablyBijective
 ```
 
 ---
 
-# Constraint Node
+## Rationale
+
+Avoid:
+
+```text
+injective = false
+```
+
+when the property has merely not been evaluated.
+
+Use:
+
+```text
+Unknown
+```
+
+until verification occurs.
+
+---
+
+## RDGA Form
+
+```math
+f \subseteq A \times B
+```
+
+Candidate mapping rule:
+
+```math
+f^T · f \subseteq I_A
+```
+
+---
+
+# Constraint Schema
 
 ## Definition
 
-```text
-Constraint
-```
-
-Represents admissibility predicates.
+Constraints represent admissibility requirements.
 
 Sources:
 
@@ -322,29 +345,31 @@ Prop
 
 Subtype
 
-class law
+Class Law
 
-theorem
+Theorem
 
-lemma
+Lemma
 
-axiom
+Axiom
 ```
 
 ---
 
-## Schema
+## Constraint
 
 ```text
 Constraint
 
-id          : Identifier
+id                  : ConstraintId
 
-name        : String
+name                : String
 
-predicate   : Expression
+predicate           : Expression
 
-origin      : ConstraintOrigin
+origin              : ConstraintOrigin
+
+source              : LeanName
 ```
 
 ---
@@ -367,59 +392,91 @@ Axiom
 
 ---
 
+# Class Schema
+
+## Definition
+
+Classes are decomposed into:
+
+```text
+Object Component
+
+Constraint Component
+```
+
+---
+
+## ClassObject
+
+```text
+ClassObject
+
+id                  : ObjectId
+
+fields              : List MappingId
+
+constraints         : List ConstraintId
+```
+
+---
+
 ## Example
 
 Lean:
 
 ```lean
-{x : A // P x}
+class MetricSpace where
+  dist : α → α → Nat
 ```
 
-AST:
+produces:
 
 ```text
-Constraint
+Object(MetricSpace)
+
+ClassObject
 (
- predicate = P
+ fields =
+ {
+   dist
+ },
+
+ constraints =
+ {
+ }
 )
 ```
 
+Later theorem extraction populates:
+
+```text
+constraints
+```
+
+with law identifiers.
+
 ---
 
-# Dependency Node
+# Dependency Schema
 
 ## Definition
 
-```text
-Dependency
-```
-
-Represents statement-level structural dependencies.
-
-Sources:
-
-```lean
-import
-
-definition references
-
-theorem references
-
-typeclass references
-```
+Dependencies represent statement-level structure.
 
 ---
 
-## Schema
+## Dependency
 
 ```text
 Dependency
 
-source      : Identifier
+id                  : DependencyId
 
-target      : Identifier
+source              : Identifier
 
-kind        : DependencyKind
+target              : Identifier
+
+kind                : DependencyKind
 ```
 
 ---
@@ -440,106 +497,93 @@ Module
 
 ---
 
-## Example
+## Examples
 
 ```text
 Depends(distance,MetricSpace)
+
+Depends(TheoremA,DefinitionB)
+
+Depends(ModuleX,ModuleY)
+```
+
+---
+
+# ProofWitness Schema
+
+## Definition
+
+ProofWitness captures derivation metadata.
+
+ProofWitnesses never enter RDGA.
+
+ProofWitnesses never enter SID.
+
+---
+
+## ProofWitness
+
+```text
+ProofWitness
+
+id                  : WitnessId
+
+source              : Identifier
+
+tactics             : List Tactic
+
+references          : List Identifier
+```
+
+---
+
+## Example
+
+Lean:
+
+```lean
+by
+  simp
+  omega
 ```
 
 becomes:
 
 ```text
-Dependency
+ProofWitness
 (
- source = distance,
- target = MetricSpace
+ tactics =
+ {
+   simp,
+   omega
+ }
 )
 ```
 
 ---
 
-# ProofWitness Node
+# Dynamics Schema
 
 ## Definition
 
-```text
-ProofWitness
-```
+Dynamics capture closure-generating structures.
 
-Represents proof metadata.
-
-Proof witnesses do not contribute RDGA structure.
-
-Sources:
-
-```lean
-simp
-
-rw
-
-omega
-
-linarith
-
-aesop
-
-constructor
-
-cases
-```
+They form the seed set for D-mode.
 
 ---
 
-## Schema
-
-```text
-ProofWitness
-
-source        : Identifier
-
-tactics       : List Tactic
-
-references    : List Identifier
-```
-
----
-
-## RDGA Status
-
-```text
-Excluded From SID
-
-Excluded From RDGA
-
-Witness Metadata Only
-```
-
----
-
-# Dynamics Node
-
-## Definition
-
-```text
-Dynamics
-```
-
-Captures recursion, closure, and composition.
-
-Dynamics populate D-mode during SID projection.
-
----
-
-## Schema
+## Dynamics
 
 ```text
 Dynamics
 
-kind          : DynamicKind
+id                  : DynamicId
 
-objects       : ObjectSet
+kind                : DynamicKind
 
-relations     : RelationSet
+objects             : Set ObjectId
+
+relations           : Set RelationId
 ```
 
 ---
@@ -569,7 +613,7 @@ inductive Expr where
 | Add : Expr → Expr → Expr
 ```
 
-AST:
+produces:
 
 ```text
 Dynamics
@@ -597,7 +641,7 @@ inductive A
 inductive B
 ```
 
-AST:
+produces:
 
 ```text
 Dynamics
@@ -622,7 +666,7 @@ Example:
 def h := g ∘ f
 ```
 
-AST:
+produces:
 
 ```text
 Dynamics
@@ -633,134 +677,7 @@ Dynamics
 
 ---
 
-# Product Types
-
-Lean:
-
-```lean
-A × B
-```
-
-produces:
-
-```text
-ProductObject(A,B)
-```
-
-with annotation:
-
-```text
-KroneckerCandidate = true
-```
-
----
-
-# Class Decomposition Rule
-
-Classes produce both:
-
-```text
-Object
-```
-
-and
-
-```text
-Constraint
-```
-
-components.
-
-Example:
-
-```lean
-class MetricSpace where
-  dist : α → α → Nat
-```
-
-AST:
-
-```text
-Object(MetricSpace)
-
-Constraint(
- requires(dist)
-)
-```
-
----
-
-# Theorem Promotion Rules
-
-Initial extraction:
-
-```lean
-theorem T : P
-```
-
-becomes:
-
-```text
-Constraint(P)
-```
-
-only.
-
-Promotion occurs later.
-
----
-
-## RME Promotion
-
-If theorem expresses:
-
-```text
-Persistence
-
-Fixed Point
-
-Stability
-
-Evolution Constraint
-```
-
-then:
-
-```text
-Constraint(P)
-  ⇒
-RME(P)
-```
-
----
-
-## AUT Promotion
-
-If theorem expresses:
-
-```text
-Symmetry
-
-Equivariance
-
-Automorphism Preservation
-
-Invariant Renaming
-```
-
-then:
-
-```text
-Constraint(P)
-  ⇒
-AUT(P)
-```
-
----
-
-# RSE-2 Assembly
-
-The final AST:
+# Skeleton Assembly
 
 ```text
 RelationalSkeleton
@@ -771,37 +688,17 @@ RelationalSkeleton
  Constraints,
  Dependencies,
  ProofWitnesses,
- Dynamics
+ Dyn
 )
 ```
 
-is the canonical target of:
-
-```text
-RS(L)
-=
-(
- O,
- R,
- M,
- C,
- SD,
- PD,
- D₀
-)
-```
+This structure is the canonical output of RSE-1 extraction.
 
 ---
 
-# RDGA Construction Rule
+# RDGA Construction Contract
 
-Construct:
-
-```text
-RDGA(RelationalSkeleton)
-```
-
-using:
+RSE-2.1 must supply enough information to build:
 
 ```text
 Domain
@@ -816,85 +713,215 @@ Composition
 
 Kronecker
 
-Fork
+Strict Fork
 
-Join
+Strict Join
 ```
+
+without consulting Lean source again.
 
 ---
 
-# Projection Pipeline
+# SID Projection Contract
+
+Given:
 
 ```text
 RelationalSkeleton
-        ↓
-      RDGA
-        ↓
-       SID
-        ↓
-       PED
-        ↓
-        Q
-        ↓
-        Γ
-        ↓
-       MFE
-        ↓
-       RME
-        ↓
-       AUT
 ```
 
-Equivalent compositional form:
+construct:
 
 ```text
-SID = F_sid(RDGA)
+SID = (S,I,D)
+```
 
-PED = F_ped(SID)
+where:
 
-Q   = F_q(PED)
+```text
+S =
+   Objects
+```
 
-Γ   = F_gamma(Q)
+```text
+I =
+   Relations
+   Mappings
+   Dependencies
+```
 
-MFE = F_mfe(Γ)
-
-RME = F_rme(MFE)
-
-AUT = F_aut(RME)
+```text
+D =
+   Dyn
+   + Composition
+   + Closure
+   + Recursion
 ```
 
 ---
 
-# Fundamental Variables
+# PED Projection Contract
+
+Default:
 
 ```text
-L     = Lean Artifact
+PED = 1
+```
 
-O     = Objects
+unless explicitly extracted from:
 
-R     = Relations
+```text
+weight
 
-M     = Mappings
+cost
 
-C     = Constraints
+capacity
 
-SD    = Statement Dependencies
+measure
 
-PD    = Proof Dependencies
+probability
 
-D₀    = Closure Seeds
+score
+```
 
-A,B,C = Domains
+fields.
 
-R,S   = Relations
+---
 
-f,g   = Mappings
+# Q Projection Contract
 
-P     = Predicate
+Constraints become:
 
-Δ     = Dynamics
+```text
+Q-Admissibility Objects
+```
 
-φ     = Automorphism
+such that:
+
+```text
+Admit(x)
+iff
+P(x)
+```
+
+---
+
+# RME Promotion Contract
+
+Promote:
+
+```text
+Constraint(P)
+```
+
+into:
+
+```text
+RME(P)
+```
+
+when:
+
+```text
+P expresses
+
+Persistence
+Stability
+Fixed Points
+Evolutionary Constraints
+```
+
+---
+
+# AUT Promotion Contract
+
+Promote:
+
+```text
+Constraint(P)
+```
+
+into:
+
+```text
+AUT(P)
+```
+
+when:
+
+```text
+P expresses
+
+Symmetry
+Equivariance
+Automorphism Preservation
+Renaming Invariance
+```
+
+---
+
+# Fundamental Symbols
+
+```text
+L        = Lean Artifact
+
+O        = Object Set
+
+R        = Relation Set
+
+M        = Mapping Set
+
+C        = Constraint Set
+
+D        = Dependency Set
+
+W        = Proof Witness Set
+
+Dyn      = Dynamics Set
+
+A,B,C    = Domains
+
+R,S      = Relations
+
+f,g      = Mappings
+
+P        = Predicate
+
+w        = Weight
+
+F        = Flux Channel
+
+Δ        = Local Transition
+
+φ        = Automorphism
+```
+
+---
+
+# Canonical Pipeline
+
+```text
+Lean
+  ↓
+RSE-1
+  ↓
+RSE-2.1
+  ↓
+RDGA
+  ↓
+SID
+  ↓
+PED
+  ↓
+Q
+  ↓
+Γ
+  ↓
+MFE
+  ↓
+RME
+  ↓
+AUT
 ```
 
 ---
@@ -902,23 +929,23 @@ P     = Predicate
 # Status
 
 ```text
-RSE-2
+RSE-2.1
 
 Purpose:
   Canonical Relational Skeleton AST
+
+Role:
+  Lean → RDGA Intermediate Representation
 
 Input:
   Lean 4 Artifacts
 
 Output:
-  RDGA Construction Target
-
-Role:
-  Intermediate Representation
-  Between RSE-1 Extraction
-  and RDGA Construction
+  RDGA Construction Graph
 
 Status:
-  Candidate Specification
-  For Prototype Implementation
+  Draft Schema
+
+Readiness:
+  Suitable For Prototype Implementation
 ```

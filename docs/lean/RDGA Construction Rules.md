@@ -1,42 +1,58 @@
-# RDC-1.1: RDGA Construction Rules
+# RDC-1.2: RDGA Construction Rules
 
 ## Abstract
 
-RDC-1.1 defines the formal construction rules that transform a validated RSE-2.1 `RelationalSkeleton` into a complete RDGA artifact.
+RDC-1.2 defines the formal backend transformation from an RSE-2.1 `RelationalSkeleton` into a self-contained Relational Dynamic Geometry Algebra (RDGA) artifact.
 
-RDC-1.1 serves as the backend specification connecting relational extraction to relational algebra construction.
+The purpose of RDC-1.2 is to construct a complete relational algebra representation that preserves structural content extracted from Lean while remaining independent of proof mechanics.
+
+The resulting RDGA artifact shall contain sufficient information to support:
 
 ```text
-Lean
-  ↓
-RSE-1
-  ↓
-RSE-2.1
-  ↓
-RDC-1.1
-  ↓
-RDGA
-  ↓
 SID
-  ↓
 PED
-  ↓
 Q
-  ↓
 Γ
-  ↓
 MFE
-  ↓
 RME
-  ↓
 AUT
 ```
 
-The objective is to construct a self-contained RDGA representation sufficiently rich to support all downstream projections without consulting the original Lean source.
+without consulting the original Lean source artifact.
 
 ---
 
-# Construction Inputs
+# Position in the Pipeline
+
+```text
+Lean Artifact
+      ↓
+   RSE-1
+      ↓
+   RSE-2.1
+      ↓
+   RDC-1.2
+      ↓
+     RDGA
+      ↓
+     SID
+      ↓
+     PED
+      ↓
+      Q
+      ↓
+      Γ
+      ↓
+     MFE
+      ↓
+     RME
+      ↓
+     AUT
+```
+
+---
+
+# Construction Input
 
 Input:
 
@@ -59,71 +75,51 @@ Mandatory invariant:
 ProofWitnesses ∉ RDGA
 ```
 
-Proof artifacts are preserved as metadata but never participate in:
-
-```text
-RDGA
-
-SID
-
-PED
-
-Q
-
-Γ
-
-MFE
-
-RME
-
-AUT
-```
-
-construction.
+Proof witnesses are extraction metadata only.
 
 ---
 
-# Core RDGA Variables
+# Core Variables
 
 ```text
-A,B,C,D     = Domains
+A,B,C,D       = Domains
 
-R,S,T       = Relations
+R,S,T         = Relations
 
-f,g,h       = Mappings
+f,g,h         = Mappings
 
-I_A         = Identity(A)
+I_A           = Identity(A)
 
-I_B         = Identity(B)
+I_B           = Identity(B)
 
-dom(R)      = Domain Relation
+dom(R)        = Domain Relation
 
-cod(R)      = Codomain Relation
+cod(R)        = Codomain Relation
 
-φ           = Automorphism
+φ             = Automorphism
 ```
 
 ---
 
-# RDGA Primitive Operators
+# Core RDGA Types
+
+RDC-1.2 explicitly distinguishes:
 
 ```text
-Identity
+RDGAObject
 
-Converse
+RDGARelation
 
-Composition
+RDGAMapping
 
-Domain
+RDGAConstraint
 
-Codomain
+RDGADependency
 
-Kronecker
-
-Strict Fork
-
-Strict Join
+RDGAClosure
 ```
+
+Mappings remain relations mathematically but are represented separately within the implementation.
 
 ---
 
@@ -143,7 +139,7 @@ Output:
 RDGAObject(X)
 ```
 
-Examples:
+Example:
 
 ```text
 Object(Point)
@@ -178,11 +174,11 @@ Object
 
 Output:
 
-```math
-A \times B
+```text
+RDGAObject(A×B)
 ```
 
-and
+and:
 
 ```text
 KroneckerCandidate(A,B)
@@ -194,6 +190,12 @@ Interpretation:
 Product Space
 
 Potential Kronecker Geometry
+```
+
+Associated product:
+
+```math
+A \times B
 ```
 
 ---
@@ -214,6 +216,12 @@ Relation
 
 Output:
 
+```text
+RDGARelation(R)
+```
+
+with:
+
 ```math
 R \subseteq A \times B
 ```
@@ -224,7 +232,7 @@ Example:
 Relation(step)
 ```
 
-becomes:
+produces:
 
 ```math
 step \subseteq Node \times Node
@@ -244,47 +252,63 @@ Mapping(f)
 
 Output:
 
+```text
+RDGAMapping(f)
+```
+
+with:
+
 ```math
 f \subseteq A \times B
 ```
 
 ---
 
-## Mapping Verification Layer
+## Mapping Properties
 
-RDC does not infer mapping properties.
-
-Instead:
+RDC distinguishes between:
 
 ```text
 Declared Properties
+```
 
+and:
+
+```text
 Verified Properties
 ```
 
-remain separate.
+---
 
-Example:
+### Declared Properties
 
 ```text
+DeclaredTotal
+
 DeclaredInjective
+
+DeclaredSurjective
+
+DeclaredBijective
 ```
 
-is not equivalent to:
+These are extraction claims.
+
+---
+
+### Verified Properties
 
 ```text
+VerifiedTotal
+
 VerifiedInjective
+
+VerifiedSurjective
+
+VerifiedBijective
 ```
 
-Verification may later establish:
-
-```math
-f^T \cdot f
-\subseteq
-I_A
-```
-
-for injectivity-like behavior.
+These are established through analysis or theorem certification.
 
 ---
 
@@ -372,9 +396,7 @@ such that:
 
 ```math
 aRb
-
 \iff
-
 bR^Ta
 ```
 
@@ -384,13 +406,7 @@ bR^Ta
 
 ## Domain Construction
 
-For every relation:
-
-```math
-R \subseteq A \times B
-```
-
-construct:
+Construct:
 
 ```math
 dom(R)
@@ -408,13 +424,13 @@ dom(R)
 I_A
 ```
 
-Interpretation:
+Canonical representation:
 
 ```text
 Diagonal Relation
 ```
 
-not:
+Not:
 
 ```text
 Carrier Set
@@ -462,7 +478,7 @@ may be derived from the support of:
 cod(R)
 ```
 
-but is not part of canonical RDGA.
+but is not the canonical RDGA representation.
 
 ---
 
@@ -508,19 +524,19 @@ Input:
 Dependency(X,Y)
 ```
 
-Canonical interpretation:
+Interpretation:
 
 ```text
 X depends on Y
 ```
 
-Arrow convention:
+Canonical direction:
 
 ```text
 X → Y
 ```
 
-meaning:
+where:
 
 ```text
 tail = dependent
@@ -540,13 +556,13 @@ becomes:
 distance → MetricSpace
 ```
 
-Interpretation:
+meaning:
 
 ```text
 distance requires MetricSpace
 ```
 
-This convention is invariant across:
+The dependency direction must remain invariant across:
 
 ```text
 RSE
@@ -563,13 +579,13 @@ SID
 ```text
 Import
 
+Module
+
 Definition
 
 TypeClass
 
 Statement
-
-Module
 
 Structural
 
@@ -614,7 +630,6 @@ Properties:
 
 ```math
 dom(R \otimes S)
-
 =
 dom(R)
 \times
@@ -623,7 +638,6 @@ dom(S)
 
 ```math
 cod(R \otimes S)
-
 =
 cod(R)
 \times
@@ -643,8 +657,6 @@ R \subseteq A \times B
 
 S \subseteq A \times C
 ```
-
-Shared domain.
 
 Construct:
 
@@ -668,7 +680,6 @@ Properties:
 
 ```math
 dom(R \pitchfork S)
-
 =
 dom(R)
 \cap
@@ -677,7 +688,6 @@ dom(S)
 
 ```math
 cod(R \pitchfork S)
-
 =
 cod(R)
 \times
@@ -697,8 +707,6 @@ R \subseteq A \times B
 
 S \subseteq C \times B
 ```
-
-Shared codomain.
 
 Construct:
 
@@ -724,7 +732,6 @@ Properties:
 
 ```math
 dom(R \curlyvee S)
-
 =
 dom(R)
 \times
@@ -733,7 +740,6 @@ dom(S)
 
 ```math
 cod(R \curlyvee S)
-
 =
 cod(R)
 \cap
@@ -758,7 +764,7 @@ Dynamics
 Construct:
 
 ```text
-ClosureObject(X)
+RDGAClosure(X)
 ```
 
 and annotate:
@@ -808,6 +814,12 @@ and:
 CoupledClosure(A,B)
 ```
 
+Interpretation:
+
+```text
+Reciprocal Closure System
+```
+
 ---
 
 # Rule RDC-1.16
@@ -826,25 +838,9 @@ Construct:
 RDGAConstraint(P)
 ```
 
-No mode promotion occurs here.
+No mode promotion occurs in RDC.
 
-Promotion belongs to:
-
-```text
-PED
-
-Q
-
-Γ
-
-MFE
-
-RME
-
-AUT
-```
-
-projections.
+Promotion belongs to later projection stages.
 
 ---
 
@@ -868,7 +864,7 @@ Construct:
 RDGAClass
 ```
 
-consisting of:
+containing:
 
 ```text
 Object(ClassName)
@@ -902,11 +898,13 @@ one
 inv
 ```
 
-plus associated constraint relations.
+together with all extracted constraint relations.
 
 ---
 
-# Recursive Construction Contract
+# Rule RDC-1.18
+
+## Closure Graph Construction
 
 Input:
 
@@ -914,25 +912,31 @@ Input:
 Dyn
 ```
 
-must generate:
+Construct:
 
 ```text
-Closure Objects
-
-Composition Graphs
-
-Dependency Cycles
-
-Mutual Closure Structures
+RDGAClosureGraph
 ```
 
-sufficient for D-mode recovery.
+containing:
+
+```text
+Recursive Closures
+
+Mutual Closures
+
+Compositions
+
+Dependency Cycles
+```
+
+This graph becomes the canonical source for D-mode recovery.
 
 ---
 
 # Correctness Invariants
 
-Every RDC-1.1 implementation must preserve:
+Every RDC-1.2 implementation shall preserve:
 
 ```text
 Object Preservation
@@ -941,9 +945,9 @@ Relation Preservation
 
 Mapping Preservation
 
-Dependency Preservation
-
 Constraint Preservation
+
+Dependency Preservation
 
 Closure Preservation
 ```
@@ -958,28 +962,30 @@ ProofWitnesses
 RDGA
 ```
 
-must hold.
+must always hold.
 
 ---
 
-# RDGA Construction Output
+# RDGA Output Contract
 
-The resulting RDGA artifact contains:
+The final RDGA artifact shall contain:
 
 ```text
-Objects
+RDGAObjects
 
-Relations
+RDGARelations
 
-Mappings
+RDGAMappings
+
+RDGAConstraints
+
+RDGADependencies
+
+RDGAClosures
 
 Domains
 
 Codomains
-
-Constraints
-
-Dependencies
 
 Identities
 
@@ -992,21 +998,9 @@ Kronecker Products
 Strict Forks
 
 Strict Joins
-
-Closure Objects
 ```
 
----
-
-# Construction Contract
-
-Given any valid:
-
-```text
-RelationalSkeleton
-```
-
-RDC-1.1 produces a complete RDGA artifact sufficient to support:
+and must be sufficient for:
 
 ```text
 SID
@@ -1024,7 +1018,7 @@ RME
 AUT
 ```
 
-without consulting the original Lean source.
+projection without consulting the original Lean artifact.
 
 ---
 
@@ -1037,7 +1031,7 @@ Lean Artifact
       ↓
    RSE-2.1
       ↓
-   RDC-1.1
+   RDC-1.2
       ↓
      RDGA
       ↓
@@ -1061,7 +1055,7 @@ Lean Artifact
 # Status
 
 ```text
-RDC-1.1
+RDC-1.2
 
 Purpose:
   RDGA Construction Backend
@@ -1073,13 +1067,11 @@ Output:
   Self-Contained RDGA Artifact
 
 Role:
-  Construction Layer Between
-  Relational Skeletons
-  and RDGA
-
-Status:
-  Draft Specification
+  Algebra Construction Layer
 
 Readiness:
-  Candidate For Prototype Backend
+  Prototype Candidate
+
+Dependency:
+  RSE-2.1
 ```

@@ -123,6 +123,406 @@ Mappings remain relations mathematically but are represented separately within t
 
 ---
 
+## Composite Construction Bundles
+
+The following constructs are organizational and implementation-level bundles.
+
+They are **not primitive RDGA types**.
+
+Composite bundles are derived from primitive RDGA types and introduce no new algebraic operators.
+
+---
+
+### Primitive RDGA Types
+
+The canonical primitive RDGA type system consists of:
+
+```text
+RDGAObject
+
+RDGARelation
+
+RDGAMapping
+
+RDGAConstraint
+
+RDGADependency
+
+RDGAClosure
+```
+
+These are the only primitive algebraic entities constructed by RDC-1.2.
+
+---
+
+### Composite Construction Bundles
+
+The following structures are derived organizational bundles:
+
+```text
+RDGAClass
+
+RDGAClosureGraph
+```
+
+Composite bundles are built entirely from primitive RDGA types.
+
+---
+
+# RDGAClass
+
+## Definition
+
+`RDGAClass` is a bundle representing the relational content of a Lean class.
+
+It is not a primitive algebraic object.
+
+Formally:
+
+```text
+RDGAClass
+=
+(
+ RDGAObject,
+ FieldRelations,
+ ConstraintRelations
+)
+```
+
+Equivalently:
+
+```text
+RDGAClass
+
+⊆
+
+RDGAObject
++
+RDGARelation*
++
+RDGAConstraint*
+```
+
+where:
+
+```text
+* = zero or more
+```
+
+---
+
+## Purpose
+
+RDGAClass provides a convenient organizational structure for:
+
+```text
+Type Classes
+
+Interfaces
+
+Algebraic Structures
+
+Capability Specifications
+```
+
+without extending the primitive RDGA ontology.
+
+---
+
+## Example
+
+Lean:
+
+```lean
+class Group where
+  mul : α → α → α
+  one : α
+  inv : α → α
+```
+
+Construct:
+
+```text
+RDGAObject(Group)
+
+RDGARelation(mul)
+
+RDGARelation(one)
+
+RDGARelation(inv)
+```
+
+Bundle:
+
+```text
+RDGAClass
+(
+ Object = Group,
+
+ Fields =
+ {
+   mul,
+   one,
+   inv
+ },
+
+ Constraints =
+ {
+ }
+)
+```
+
+Subsequent theorem extraction may later add:
+
+```text
+Associativity
+
+Identity
+
+Inverse
+```
+
+constraints.
+
+---
+
+# RDGAClosureGraph
+
+## Definition
+
+`RDGAClosureGraph` is a derived structure used to organize closure and recursion information.
+
+It is not a primitive algebraic object.
+
+Formally:
+
+```text
+RDGAClosureGraph
+=
+(
+ RDGAClosure,
+ DependencyRelations,
+ CompositionRelations
+)
+```
+
+---
+
+## Purpose
+
+RDGAClosureGraph provides a unified representation of:
+
+```text
+Recursive Closures
+
+Mutual Closures
+
+Composition Chains
+
+Dependency Cycles
+
+Coupled Closures
+```
+
+without introducing new primitive types.
+
+---
+
+## Example
+
+Given:
+
+```lean
+inductive Expr where
+| Add : Expr → Expr → Expr
+```
+
+Construct:
+
+```text
+RDGAClosure(Expr)
+```
+
+and place within:
+
+```text
+RDGAClosureGraph
+(
+ Closures =
+ {
+   Expr
+ }
+)
+```
+
+---
+
+## Mutual Closure Example
+
+Given:
+
+```lean
+mutual
+
+inductive A
+
+inductive B
+```
+
+Construct:
+
+```text
+RDGAClosure(A)
+
+RDGAClosure(B)
+
+RDGADependency(A,B)
+
+RDGADependency(B,A)
+```
+
+Bundle:
+
+```text
+RDGAClosureGraph
+(
+ Closures =
+ {
+   A,
+   B
+ },
+
+ Dependencies =
+ {
+   A→B,
+   B→A
+ }
+)
+```
+
+---
+
+# Ontological Status
+
+The primitive algebraic layer remains:
+
+```text
+RDGAObject
+
+RDGARelation
+
+RDGAMapping
+
+RDGAConstraint
+
+RDGADependency
+
+RDGAClosure
+```
+
+Composite bundles are organizational constructs only:
+
+```text
+RDGAClass
+
+RDGAClosureGraph
+```
+
+These bundles:
+
+```text
+Do not introduce new operators
+
+Do not extend RDGA algebra
+
+Do not alter projection semantics
+```
+
+They exist solely to organize primitive RDGA entities for construction, analysis, and projection.
+
+---
+
+# Updated Type Hierarchy
+
+```text
+Primitive Types
+
+RDGAObject
+
+RDGARelation
+
+RDGAMapping
+
+RDGAConstraint
+
+RDGADependency
+
+RDGAClosure
+```
+
+```text
+Composite Types
+
+RDGAClass
+
+RDGAClosureGraph
+```
+
+---
+
+# Construction Order
+
+```text
+RelationalSkeleton
+      ↓
+
+Primitive Construction
+
+RDGAObject
+
+RDGARelation
+
+RDGAMapping
+
+RDGAConstraint
+
+RDGADependency
+
+RDGAClosure
+
+      ↓
+
+Composite Bundling
+
+RDGAClass
+
+RDGAClosureGraph
+
+      ↓
+
+RDGA Artifact
+
+      ↓
+
+SID
+ ↓
+PED
+ ↓
+Q
+ ↓
+Γ
+ ↓
+MFE
+ ↓
+RME
+ ↓
+AUT
+```
+
+This construction order preserves a strict separation between algebraic primitives and organizational structures.
+
+---
+
 # Rule RDC-1.1
 
 ## Object Construction

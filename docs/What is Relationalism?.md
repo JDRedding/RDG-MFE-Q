@@ -29,22 +29,6 @@ M   : Model
 
 ---
 
-## Fundamentals
-
-A distinction is not merely a separation. A distinction already contains reciprocal standing, orientation, primitive dynamics, and primitive closure. Relations, transformations, invariants, and geometries are progressively stabilized expressions of what is already present in distinction.
-
-```text
-Distinction precedes Object.
-Relation precedes Location.
-Dynamics precedes Invariant.
-Invariant precedes Geometry.
-Geometry precedes Model.
-```
-
-Relation is distinction viewed externally. Dynamics is distinction viewed temporally. Closure is distinction viewed persistently. Geometry is distinction viewed structurally.
-
----
-
 ## Core Construction
 
 ```text
@@ -317,3 +301,18 @@ Object
 ```
 
 The goal is not to preserve the names. The goal is to preserve the relational structure.
+
+## Fundamentals
+
+A distinction is not merely a separation. A distinction already contains reciprocal standing, orientation, primitive dynamics, and primitive closure. Relations, transformations, invariants, and geometries are progressively stabilized expressions of what is already present in distinction.
+
+```text
+Distinction precedes Object.
+Relation precedes Location.
+Dynamics precedes Invariant.
+Invariant precedes Geometry.
+Geometry precedes Model.
+```
+
+Relation is distinction viewed externally. Dynamics is distinction viewed temporally. Closure is distinction viewed persistently. Geometry is distinction viewed structurally.
+

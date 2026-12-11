@@ -294,6 +294,20 @@ If these can be answered, the system admits a relational analysis.
 
 ## Fundamentals
 
+Relationalism begins with distinction.
+
+A distinction identifies that something differs from something else.
+
+From distinctions we discover relations.
+
+From relations we discover change.
+
+From change we discover persistent patterns.
+
+From persistent patterns we discover geometry.
+
+From geometry we construct models.
+
 A distinction is not merely a separation. A distinction already contains reciprocal standing, orientation, primitive dynamics, and primitive closure. Relations, transformations, invariants, and geometries are progressively stabilized expressions of what is already present in distinction.
 
 ```text
@@ -307,4 +321,6 @@ Geometry precedes Model.
 Distinction relation is not a static separation. A distinction relation establishes reciprocal standing between what is distinguished. Dynamics and closure are latent within distinction and become progressively explicit through analysis.
 
 Relation is distinction viewed externally. Dynamics is distinction viewed temporally. Closure is distinction viewed persistently. Geometry is distinction viewed structurally.
+
+Objects, locations, and representations are not taken as fundamental. They are understood as stable products of underlying relational structure.
 

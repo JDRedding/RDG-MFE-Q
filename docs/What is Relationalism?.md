@@ -188,7 +188,7 @@ For any system ask:
 1. What distinctions exist?
 2. What relations exist?
 3. What can change?
-4. What remains invarianr?
+4. What remains invariant?
 5. What geometry emerges?
 ```
 

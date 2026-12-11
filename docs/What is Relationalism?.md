@@ -129,7 +129,7 @@ Position changes.
 Dynamics exist.
 
 ```text
-Orbital regularities persist
+Orbital regularities persist.
 ```
 
 Invariants exist.
@@ -140,10 +140,7 @@ Orbit geometry emerges.
 
 Result:
 ```text
-Distinction
- -> Relation
- -> Dynamics
- -> Invariant -> Geometry
+Distinction -> Relation -> Dynamics -> Invariant -> Geometry
 ```
 
 The orbit is not fundamental.

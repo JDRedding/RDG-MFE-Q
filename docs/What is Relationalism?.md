@@ -102,7 +102,7 @@ Geometry = the geometry of the invariants of the dynamics of the relations of di
 Earth exists.
 Moon exists.
 Sun exists.
-The study their relationship.
+Then study their relationship.
 ```
 
 ### Relational View
@@ -116,7 +116,7 @@ A distinction exists.
 ```text
 Earth <-> Moon and Sun
 Moon <-> Earth and Sun
-Sun <-> Earth and Sun
+Sun <-> Earth and Moon
 ```
 
 A relation exists.

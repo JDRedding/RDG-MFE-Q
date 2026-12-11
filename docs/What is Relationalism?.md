@@ -314,14 +314,6 @@ A distinction already contains reciprocal standing, orientation, primitive dynam
 
 Relations, transformations, invariants, and geometries are progressively stabilized expressions of what is already present in distinction.
 
-```text
-Distinction precedes Object.
-Relation precedes Location.
-Dynamics precedes Invariant.
-Invariant precedes Geometry.
-Geometry precedes Model.
-```
-
 Distinction relation is not a static separation. 
 
 A distinction relation establishes reciprocal standing between what is distinguished. 

@@ -9,7 +9,7 @@ Knowledge advances by discovering distinctions, relations, dynamics, and invaria
 ### Perspective
 ```text
 Reality is better understood through distinctions,
-relations, transformations, and their persisten.
+relations, transformations, and their persistent.
 patterns than through isolated objects alone.
 ```
 
@@ -66,6 +66,12 @@ Geo(
     )
   )
 )
+```
+
+Or, 
+
+```
+G* = Geo(Inv(Dyn(Rel(L))))
 ```
 
 Read as:

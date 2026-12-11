@@ -98,7 +98,7 @@ Moon exists.
 The study their relationship.
 ```
 
-### Relat*onal View
+### Relational View
 
 ```text
 Earth != Moon

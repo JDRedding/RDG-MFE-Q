@@ -59,7 +59,7 @@ M := Π(G*)
 G*
 =
 Geo(
-  Inv
+  Inv(
     Dyn(
       Rel(L)
     )

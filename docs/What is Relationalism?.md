@@ -6,7 +6,7 @@ Relationalism is the view that relations are more fundamental than objects, loca
 
 Knowledge advances by discovering distinctions, relations, dynamics, and invariants before constructing objects, spaces, and models.
 
-### Pespective
+### Perspective
 ```text
 Reality is better understood through distinctions,
 relations, transformations, and their persisten.

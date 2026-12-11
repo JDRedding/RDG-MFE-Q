@@ -144,7 +144,7 @@ The orbit is not fundamental.
 Objects are observed.
 Relations are fundamental.
 Geometry is derived.
-Distinction is primitive.
+Distinction relation is primitive.
 Models are projections.
 ```
 

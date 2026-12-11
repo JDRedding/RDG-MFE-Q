@@ -308,7 +308,11 @@ From persistent patterns we discover geometry.
 
 From geometry we construct models.
 
-A distinction is not merely a separation. A distinction already contains reciprocal standing, orientation, primitive dynamics, and primitive closure. Relations, transformations, invariants, and geometries are progressively stabilized expressions of what is already present in distinction.
+A distinction is not, then, merely a separation. 
+
+A distinction already contains reciprocal standing, orientation, primitive dynamics, and primitive closure. 
+
+Relations, transformations, invariants, and geometries are progressively stabilized expressions of what is already present in distinction.
 
 ```text
 Distinction precedes Object.
@@ -318,9 +322,21 @@ Invariant precedes Geometry.
 Geometry precedes Model.
 ```
 
-Distinction relation is not a static separation. A distinction relation establishes reciprocal standing between what is distinguished. Dynamics and closure are latent within distinction and become progressively explicit through analysis.
+Distinction relation is not a static separation. 
 
-Relation is distinction viewed externally. Dynamics is distinction viewed temporally. Closure is distinction viewed persistently. Geometry is distinction viewed structurally.
+A distinction relation establishes reciprocal standing between what is distinguished. 
 
-Objects, locations, and representations are not taken as fundamental. They are understood as stable products of underlying relational structure.
+Dynamics and closure are latent within distinction and become progressively explicit through analysis.
+
+Relation is distinction viewed externally. 
+
+Dynamics is distinction viewed temporally. 
+
+Closure is distinction viewed persistently.
+
+Geometry is distinction viewed structurally.
+
+Objects, locations, and representations are not taken as fundamental. 
+
+They are understood as stable products of underlying relational structure.
 

@@ -192,12 +192,20 @@ The relational pattern is.
 Given:
 
 ```text
+Alice 
+Bob 
+Charlie 
+```
+
+Replace names with variables:
+
+```text
 Alice -> A
 Bob -> B
 Charlie -> C
 ```
 
-Replace names with variables:
+And,
 
 ```text
 A <-> B and C

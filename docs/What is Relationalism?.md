@@ -4,6 +4,8 @@
 
 Relationalism is the view that relations are more fundamental than objects, locations, coordinates, and representations. Objects are stabilized patterns of relations. Geometry is stabilized relational structure. Location is derived rather than fundamental. Models are projections of relational structure.
 
+Knowledge advances by discovering distinctions, relations, dynamics, and invariants before constructing objects, spaces, and models.
+
 ### Pespective
 ```text
 Reality is better understood through distinctions,

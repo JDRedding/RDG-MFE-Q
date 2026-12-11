@@ -141,10 +141,9 @@ Distinction -> Relation -> Dynamics -> Invariant -> Geometry
 The orbit is not fundamental.
 
 ```text
-Objects are observed.
-Relations are fundamental.
-Geometry is derived.
 Distinction relation is primitive.
+Objects are stabilized relations.
+Geometry is derived.
 Models are projections.
 ```
 

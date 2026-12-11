@@ -282,10 +282,8 @@ not the names assigned to them.
 Core Abstraction Chain:
 
 ```text
-Object
+Distinction Relation
  -> Label
- -> Distinction
- -> Relation
  -> Dynamics
  -> Invariant
  -> Geometry

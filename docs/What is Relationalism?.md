@@ -70,12 +70,13 @@ Geometry = the geometry of the invariants of the dynamics of the relations of di
 
 ## Relational Chain
 
-```text*Distinction
+```text
+Distinction
  -> Relation
  -> Dynamics
  -> Invariant
  -> Geometry
- -> Projiction
+ -> Projection
  -> Model
 ```
 

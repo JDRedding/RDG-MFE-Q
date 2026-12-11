@@ -265,9 +265,7 @@ all share the abstract relational form:
 D1 <-R-> D2
 ```
 
-The labels differ. The relational structure does not.
-
-Relationalism studies:
+The labels differ. The relational structure does not. Relationalism studies:
 
 ```text
 Distinctions
@@ -277,19 +275,7 @@ Invariants
 Geometry
 ```
 
-not the names assigned to them.
-
-Core Abstraction Chain:
-
-```text
-Distinction Relation
- -> Label
- -> Dynamics
- -> Invariant
- -> Geometry
-```
-
-The goal is not to preserve the names. The goal is to preserve the relational structure.
+not the names assigned to them. The goal is not to preserve the names. The goal is to preserve the relational structure.
 
 ## Five Questions
 

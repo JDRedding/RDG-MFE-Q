@@ -6,6 +6,10 @@
 
 Relationalism is the philosophical foundation of RDG-MFE-Q.
 
+It introduces the core ideas of distinction, relation, dynamics, invariants, geometry, and projection, and explains the relational chain from which the RDG-MFE-Q framework is constructed.
+
+New readers should begin here before continuing to the more technical components of the framework.
+
 ---
 
 ## Framework Layers

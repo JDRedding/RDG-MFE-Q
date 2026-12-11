@@ -1,4 +1,5 @@
-# Lite Pipeline
+# LITE Pipeline
+*Lean Invariant Transformer Engine*
 
 ## Overview
 

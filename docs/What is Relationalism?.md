@@ -304,5 +304,7 @@ Invariant precedes Geometry.
 Geometry precedes Model.
 ```
 
+Distinction relation is not a static separation. A distinction relation establishes reciprocal standing between what is distinguished. Dynamics and closure are latent within distinction and become progressively explicit through analysis.
+
 Relation is distinction viewed externally. Dynamics is distinction viewed temporally. Closure is distinction viewed persistently. Geometry is distinction viewed structurally.
 

@@ -66,6 +66,13 @@ Read as:
 ```text
 Geometry = the geometry of the invariants of the dynamics of the relations of distinctions.
 ```
+
+Or,
+
+```text
+Geometry emerges from persistent invariants within relational dynamics.
+```
+
 ---
 
 ## Relational Chain

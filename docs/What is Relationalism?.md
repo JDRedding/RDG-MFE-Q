@@ -18,10 +18,10 @@ patterns than through isolated objects alone.
 ## Types
 
 ```text
-L   : DistinctionSpace
-R   : RelationSpace
-Ω   : DynamicSpace
-S   : InvariantSpace
+L   : Distinction Space
+R   : Relation Space
+Ω   : Dynamic Space
+S   : Invariant Space
 G*  : Geometry
 Π   : Projection
 M   : Model

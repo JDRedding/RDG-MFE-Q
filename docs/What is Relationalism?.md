@@ -238,7 +238,7 @@ G : Geometry
 Fundamental Principle:
 
 ```text
-Object
+Relation 
     ↓
 Label
     ↓

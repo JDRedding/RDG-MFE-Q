@@ -308,7 +308,7 @@ From persistent patterns we discover geometry.
 
 From geometry we construct models.
 
-A distinction is not, then, merely a separation. 
+A distinction is more than a separation.
 
 A distinction already contains reciprocal standing, orientation, primitive dynamics, and primitive closure. 
 

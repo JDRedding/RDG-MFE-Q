@@ -193,29 +193,3 @@ For any system ask:
 If these can be answered, the system admits a relational analysis.
 
 ---
-## Dynamicism
-
-```text
-Dynamics != Time
-```
-
-Dynamics means admissible transformation.
-
-Examples:
-
-```text
-Symmetry
-Action
-Automorphism
-Morphisms
-State evolution
-Information flow
-```
-
-An invariant impliesian admissible transformation class.
-
-```text
-Invariant -> Transformation
-```
-
----

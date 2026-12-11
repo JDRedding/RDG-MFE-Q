@@ -213,20 +213,20 @@ The relational pattern is.
 Given:
 
 ```text
-Alice   <-> Bob and Charlie
-Bob     <-> Charlie and Alice
-Charlie <-> Bob and Alice
-```
-
-Replace Bob with a relation:
-
-```text
-Alice    <-> Relation and Charlie
-Relation <-> Charlie and Alice
-Charlie  <-> Relation and Alice
+Alice -> A
+Bob -> B
+Charlie -> C
 ```
 
 Replace names with variables:
+
+```text
+A <-> B and C
+B <-> C and A
+C <-> B and A
+```
+
+Replace B with a relation (R):
 
 ```text
 A <-> R and C

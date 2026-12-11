@@ -200,3 +200,116 @@ For any system ask:
 If these can be answered, the system admits a relational analysis.
 
 ---
+
+
+## Relational Abstraction
+
+Relationalism studies structures that survive relabeling.
+
+The specific labels are not fundamental.
+
+The relational pattern is.
+
+Given:
+
+```text
+Alice   <-> Bob and Charlie
+Bob     <-> Charlie and Alice
+Charlie <-> Bob and Alice
+```
+
+Replace Bob with a relation:
+
+```text
+Alice    <-> Relation and Charlie
+Relation <-> Charlie and Alice
+Charlie  <-> Relation and Alice
+```
+
+Replace names with variables:
+
+```text
+A <-> R and C
+R <-> C and A
+C <-> R and A
+```
+
+Replace variables with distinctions:
+
+```text
+D1 <-> R1 and D2
+R1 <-> D2 and D1
+D2 <-> R1 and D1
+```
+
+The labels change.
+
+The structure remains.
+
+Types:
+
+```text
+D : Distinction
+R : Relation
+Ω : Transformation
+S : Invariant
+G : Geometry
+```
+
+Fundamental Principle:
+
+```text
+Object
+    ↓
+Label
+    ↓
+Variable
+    ↓
+Distinction
+```
+
+Relational analysis seeks what survives each abstraction step.
+
+Relational Equivalence:
+
+```text
+Alice <-> Bob
+
+Earth <-> Moon
+
+Node1 <-> Node2
+```
+
+all share the abstract relational form:
+
+```text
+D1 <-> D2
+```
+
+The labels differ. The relational structure does not.
+
+Relationalism studies:
+
+```text
+Distinctions
+Relations
+Transformations
+Invariants
+Geometry
+```
+
+not the names assigned to them.
+
+Core Abstraction Chain:
+
+```text
+Object
+ -> Label
+ -> Distinction
+ -> Relation
+ -> Dynamics
+ -> Invariant
+ -> Geometry
+```
+
+The goal is not to preserve the names. The goal is to preserve the relational structure.

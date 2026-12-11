@@ -48,7 +48,6 @@ R  := Rel(L)
 Ω  := Dyn(R)
 S  := Inv(Ω)
 G* := Geo(S)
-
 M := Π(G*)
 ```
 

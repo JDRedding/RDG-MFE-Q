@@ -6,36 +6,9 @@
 
 Relationalism is the philosophical foundation of RDG-MFE-Q.
 
-Core principle:
-
-```text
-Distinction
- -> Relation
- -> Dynamics
- -> Invariant
- -> Geometry
- -> Projection
- -> Model
-```
-
-Core equation:
-
-```text
-G*
-=
-Geo(
-  Inv(
-    Dyn(
-      Rel(L)
-    )
-  )
-)
-```
-
 ---
 
 ## Framework Layers
-
 
 The RDG-MFE-Q framework is a research program centered on relational structure, dynamic processes, admissibility, portability, and reconstruction.
 

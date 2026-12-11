@@ -233,16 +233,6 @@ The labels change.
 
 The structure remains.
 
-Types:
-
-```text
-D : Distinction
-R : Relation
-Ω : Transformation
-S : Invariant
-G : Geometry
-```
-
 Fundamental Principle:
 
 ```text

@@ -166,9 +166,9 @@ Traditional analysis studies the people.
 Relational analysis studies:
 
 ```text
-Alice <-> Bob
-Bob   <-> Charlie
-Alice <-> Charlie
+Alice <-> Bob and Charlie
+Bob   <-> Charlie and Alice
+Charlie <-> Bob and Alice
 ```
 
 Remove the relations:

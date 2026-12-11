@@ -253,17 +253,17 @@ Relational analysis seeks what survives each abstraction step.
 Relational Equivalence:
 
 ```text
-Alice <-> Bob
+Alice <-R-> Bob
 
-Earth <-> Moon
+Earth <-R-> Moon
 
-Node1 <-> Node2
+Node1 <-R-> Node2
 ```
 
 all share the abstract relational form:
 
 ```text
-D1 <-> D2
+D1 <-R-> D2
 ```
 
 The labels differ. The relational structure does not.

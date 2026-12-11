@@ -182,22 +182,6 @@ The structure lives in the relations.
 
 ---
 
-## Five Questions
-
-For any system ask:
-```text
-1. What distinctions exist?
-2. What relations exist?
-3. What can change?
-4. What remains invariant?
-5. What geometry emerges?
-```
-
-If these can be answered, the system admits a relational analysis.
-
----
-
-
 ## Relational Abstraction
 
 Relationalism studies structures that survive relabeling.
@@ -309,6 +293,21 @@ Object
 ```
 
 The goal is not to preserve the names. The goal is to preserve the relational structure.
+
+## Five Questions
+
+For any system ask:
+```text
+1. What distinctions exist?
+2. What relations exist?
+3. What can change?
+4. What remains invariant?
+5. What geometry emerges?
+```
+
+If these can be answered, the system admits a relational analysis.
+
+---
 
 ## Fundamentals
 

@@ -95,19 +95,22 @@ Geometry = the geometry of the invariants of the dynamics of the relations of di
 ```text
 Earth exists.
 Moon exists.
+Sun exists.
 The study their relationship.
 ```
 
 ### Relational View
 
 ```text
-Earth != Moon
+Earth != Moon != Sun
 ```
 
 A distinction exists.
 
 ```text
-Earth <-> Moon
+Earth <-> Moon and Sun
+Moon <-> Earth and Sun
+Sun <-> Earth and Sun
 ```
 
 A relation exists.

@@ -1,5 +1,42 @@
 # RDG-MFE-Q Documentation
 
+## Start Here
+
+- [What is Relationalism?](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Relationalism%3F.md)
+
+Relationalism is the philosophical foundation of RDG-MFE-Q.
+
+Core principle:
+
+```text
+Distinction
+ -> Relation
+ -> Dynamics
+ -> Invariant
+ -> Geometry
+ -> Projection
+ -> Model
+```
+
+Core equation:
+
+```text
+G*
+=
+Geo(
+  Inv(
+    Dyn(
+      Rel(L)
+    )
+  )
+)
+```
+
+---
+
+## Framework Layers
+
+
 The RDG-MFE-Q framework is a research program centered on relational structure, dynamic processes, admissibility, portability, and reconstruction.
 
 At a high level, the framework is organized around four major layers:

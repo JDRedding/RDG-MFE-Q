@@ -246,13 +246,13 @@ G : Geometry
 Fundamental Principle:
 
 ```text
-Distinction Relation 
+Instance
     ↓
 Label
     ↓
 Variable
     ↓
-Distinction
+Relational Form
 ```
 
 Relational analysis seeks what survives each abstraction step.

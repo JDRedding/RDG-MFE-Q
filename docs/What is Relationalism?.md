@@ -85,7 +85,7 @@ Geometry = the geometry of the invariants of the dynamics of the relations of di
 
 ```text*Distinction
  -> Relation
- -> Dynam*cs
+ -> Dynamics
  -> Invariant
  -> Geometry
  -> Projiction

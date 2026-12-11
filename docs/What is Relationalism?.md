@@ -308,11 +308,11 @@ From persistent patterns we discover geometry.
 
 From geometry we construct models.
 
-A distinction is more than a separation.
+A distinction is not merely a separation.
 
-A distinction already contains reciprocal standing, orientation, primitive dynamics, and primitive closure. 
+Once a distinction exists, reciprocal standing, relation, change, and persistence can be investigated.
 
-Relations, transformations, invariants, and geometries are progressively stabilized expressions of what is already present in distinction.
+Relations, transformations, invariants, and geometries are progressively stabilized expressions of what is already implicit in distinction.
 
 Distinction relation is not a static separation. 
 

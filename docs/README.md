@@ -25,7 +25,7 @@ New readers should begin with Relationalism, continue with Dynamism, and then ex
 
 ## Framework Layers
 
-The RDG-MFE-Q framework is a research program centered on relational structure, dynamic processes, admissibility, portability, and reconstruction.
+The RDG-MFE-Q framework is a research program centered on relational structure, dynamic processes, admissibility, portability, and reconstruction. Relationalism and Dynamism establish the foundations. Relational Dynamic Geometry Algebra (RDGA) makes them constructive through relational generators, algebraic representations, dynamic updates, and clipping residuals governed by Q admissibility. See [Relational Mathematics](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/rdg/Relational%20Dynamic%20Geometry%20Algebra%20(RDGA).md).
 
 At a high level, the framework is organized around four major layers:
 

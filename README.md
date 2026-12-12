@@ -36,7 +36,8 @@ The guiding principle is simple:
 
 ## Overview
 
-RDG-MFE-Q is a research framework organized around relational structure, dynamic processes, admissibility, portability, and reconstruction.
+RDG-MFE-Q is a research framework organized around relational structure, dynamic processes, admissibility, portability, and reconstruction. RDGA translates relational structure into generative algebra, preserving distinctions through algebraic carriers, projections, clipping residuals, and Q-controlled reconstruction. See [Relational Mathematics](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/rdg/Relational%20Dynamic%20Geometry%20Algebra%20(RDGA).md).
+ 
 
 At its core, the framework explores the idea that:
 

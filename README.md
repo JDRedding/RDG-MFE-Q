@@ -3,6 +3,7 @@
 ## Start Here
 
 - [What is Relationalism?](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Relationalism%3F.md)
+- What is Dynamism?
 
 Relationalism is the philosophical foundation of RDG-MFE-Q.
 

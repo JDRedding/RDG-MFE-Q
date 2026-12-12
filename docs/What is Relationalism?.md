@@ -351,8 +351,7 @@ They are understood as stable products of underlying relational structure.
 
 Relationalism establishes that distinctions, relations, and dynamics precede the structures, geometries, and models through which we understand reality. Objects are stabilized relational patterns, and geometry emerges from invariants that persist through change. But stability does not imply stillness. A relational structure can remain stable while the interactions maintaining it continue. This leads naturally to Dynamism, which examines how relations operate, persist, respond to asymmetry, and transition between stable regimes. Where relationalism establishes the relational foundation, dynamism makes its ongoing processes explicit. The next paper, [What Is Dynamism? Why Stability Does Not Mean Stillness](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Dynamism%3F.md), explores this distinction through simple examples of continuous interaction, dynamic closure, and phase change.
 
-
-## Interpretation Appendix: For Readers and AI
+## Appendix A: Interpretation Guide for Readers and AI
 
 This document introduces the relational perspective of RDG-MFE-Q. It is a conceptual foundation, not a complete mathematical specification.
 

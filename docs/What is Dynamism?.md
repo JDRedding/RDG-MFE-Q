@@ -15,7 +15,7 @@ The lesson is straightforward. A stable structure is not necessarily an inactive
 
 > **Closure does not necessarily terminate dynamics. Dynamics can maintain closure.**
 
-### What Is Relationalism?
+### [What Is Relationalism?](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Relationalism%3F.md)
 
 Relationalism is the view that reality is understood through distinctions, relationships, and the processes connecting them, rather than through isolated objects or absolute structures. Things are identified by how they relate, interact, and respond to their surroundings. These relationships establish constraints, allowing structures to emerge, stabilize, and change. Our understanding remains finite: we can identify reliable patterns and establish local closure without possessing a complete description of reality. The horizon of knowledge remains open, but that does not invalidate what we already know. Dynamism extends this foundation by explaining how relationships remain active, maintain stability, and transform over time. The central principle is simple: relationships establish structure; dynamics explain its persistence and change.
 

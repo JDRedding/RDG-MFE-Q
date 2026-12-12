@@ -1,4 +1,5 @@
 # RDG-MFE-Q
+Exploring how distinctions, relations, and dynamics generate stable structures, emergent geometry, and evolving systems.
 
 ## Start Here
 

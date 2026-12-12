@@ -9,13 +9,13 @@ These following simple observations establish three fundamental principles:
 2. Dynamics can maintain closure without changing its observable form.
 3. Asymmetry can alter dynamics and, under suitable conditions, produce transitions between stable regimes.
 
-The lesson is straightforward. A stable structure is not necessarily an inactive structure. A static representation is not necessarily a complete description. And a system can remain dynamically active even when its observable relationships appear unchanged. Readers familiar with dynamics, can move forward to [Relational Mathematics](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/rdg/Relational%20Dynamic%20Geometry%20Algebra%20(RDGA).md).
+The lesson is straightforward. A stable structure is not necessarily an inactive structure. A static representation is not necessarily a complete description. And a system can remain dynamically active even when its observable relationships appear unchanged. 
 
 > **Closure does not necessarily terminate dynamics. Dynamics can maintain closure.**
 
 ### [What Is Relationalism?](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Relationalism%3F.md)
 
-Relationalism is the view that relations are more fundamental than objects, locations, coordinates, and representations. Objects are stabilized patterns of relations, geometry is derived from persistent relational structure, and models are projections rather than complete descriptions of reality. Knowledge develops by identifying distinctions, discovering their relations, examining their dynamics, and extracting the invariants that persist through change. Dynamism is therefore not separate from relationalism; it is the active process through which relations evolve, stabilize, and maintain structure. A system may appear static while its underlying interactions remain active. Understanding this distinction is the purpose of this paper.
+Relationalism is the view that relations are more fundamental than objects, locations, coordinates, and representations. Objects are stabilized patterns of relations, geometry is derived from persistent relational structure, and models are projections rather than complete descriptions of reality. Knowledge develops by identifying distinctions, discovering their relations, examining their dynamics, and extracting the invariants that persist through change. Dynamism is therefore not separate from relationalism; it is the active process through which relations evolve, stabilize, and maintain structure. A system may appear static while its underlying interactions remain active. Understanding this distinction is the purpose of this paper. Readers familiar with dynamics, can move forward to [Relational Mathematics](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/rdg/Relational%20Dynamic%20Geometry%20Algebra%20(RDGA).md).
 
 ---
 

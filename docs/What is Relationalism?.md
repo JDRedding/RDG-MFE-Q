@@ -330,3 +330,7 @@ Objects, locations, and representations are not taken as fundamental.
 
 They are understood as stable products of underlying relational structure.
 
+
+## Conclusion
+
+Relationalism establishes that distinctions, relations, and dynamics precede the structures, geometries, and models through which we understand reality. Objects are stabilized relational patterns, and geometry emerges from invariants that persist through change. But stability does not imply stillness. A relational structure can remain stable while the interactions maintaining it continue. This leads naturally to Dynamism, which examines how relations operate, persist, respond to asymmetry, and transition between stable regimes. Where relationalism establishes the relational foundation, dynamism makes its ongoing processes explicit. The next paper, What Is Dynamism? Why Stability Does Not Mean Stillness, explores this distinction through simple examples of continuous interaction, dynamic closure, and phase change.

@@ -5,9 +5,9 @@
 - [What is Relationalism?](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Relationalism%3F.md)
 - What is Dynamism?
 
-Relationalism is the philosophical foundation of RDG-MFE-Q.
+Relationalism and dynamism are the philosophical foundation of RDG-MFE-Q.
 
-It introduces the core ideas of distinction, relation, dynamics, invariants, geometry, and projection, and explains the relational chain from which the RDG-MFE-Q framework is constructed.
+They introduces the core ideas of distinction, relation, dynamics, invariants, geometry, and projection, and explains the relational chain from which the RDG-MFE-Q framework is constructed.
 
 New readers should begin here before continuing to the more technical components of the framework.
 

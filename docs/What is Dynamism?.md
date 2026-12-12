@@ -297,12 +297,6 @@ Whether a perturbation preserves closure, changes the system, or produces a tran
 
 **Q** governs admissibility, including the evaluation of projections and clipping residuals.
 
-These components are related but should not be treated as interchangeable.
-
-When definitions are incomplete, identify what remains unspecified rather than silently substituting conventional assumptions.
-
-Distinguish the author's conceptual definitions, mathematical constructions, illustrative examples, and independently established results.
-
-The purpose is not to prevent mathematical criticism. It is to ensure that interpretation and evaluation address the framework actually presented.
+These components are related but should not be treated as interchangeable. When definitions are incomplete, identify what remains unspecified rather than silently substituting conventional assumptions. Distinguish the conceptual definitions, mathematical constructions, illustrative examples, and independently established results. The purpose is not to prevent mathematical criticism. It is to ensure that interpretation and evaluation address the framework actually presented. 
 
 **Closure does not necessarily terminate dynamics. Dynamics can maintain closure.**

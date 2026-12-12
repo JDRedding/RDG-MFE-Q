@@ -17,6 +17,8 @@ patterns than through isolated objects alone.
 
 ## Types
 
+The framework begins by defining the mathematical spaces used to describe distinctions, relations, dynamics, invariants, geometry, projections, and models. Each symbol identifies a different stage of relational analysis.
+
 ```text
 L   : Distinction Space
 R   : Relation Space
@@ -27,9 +29,13 @@ G*  : Geometry
 M   : Model
 ```
 
+The previous types establish the domains and representations used in the relational construction, distinguishing primitive relational information from derived geometric and model structures.
+
 ---
 
 ## Core Construction
+
+The construction proceeds step by step. Distinctions establish relations, relations undergo dynamics, and persistent invariants provide the structure from which geometry is derived. Projections then produce models of that geometry.
 
 ```text
 R  := Rel(L)
@@ -39,9 +45,13 @@ G* := Geo(S)
 M := Π(G*)
 ```
 
+Each definition constructs the next stage from the preceding one, establishing a compositional sequence from distinctions to relations, dynamics, invariants, geometry, and models
+
 ---
 
 ## Relational Geometry
+
+Combining these definitions produces a single expression for emergent geometry. Rather than assuming space or coordinates as fundamental, geometry is constructed from invariants that persist within relational dynamics.
 
 ```text
 G*
@@ -74,6 +84,8 @@ Geometry emerges from persistent invariants within relational dynamics.
 ```
 
 ---
+
+Substituting the definitions yields the composite geometric construction. This expresses geometry as a derived representation of persistent relational invariants rather than an independently assumed foundation.
 
 ## Relational Chain
 

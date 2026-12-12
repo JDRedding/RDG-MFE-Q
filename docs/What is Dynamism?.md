@@ -207,3 +207,5 @@ The central point is that geometry is not assumed to be fundamental. A geometric
 This is why studying relationships alone is insufficient for understanding evolving systems. We must also study the processes that maintain and transform them.
 
 Two people can continue agreeing without changing their agreement. The relationship is stable, and the interaction continues. Introduce a difference, and the interaction may begin changing. Under suitable conditions, the system may reorganize into a different stable regime.
+
+From principles to construction: Relational Dynamic Geometry Algebra (RDGA) provides the generative algebra through which relational structures are constructed, transformed, and projected, with clipping residuals preserved for Q admissibility and reconstruction. See [Relational Mathematics](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/rdg/Relational%20Dynamic%20Geometry%20Algebra%20(RDGA).md).

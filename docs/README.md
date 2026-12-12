@@ -2,13 +2,24 @@
 
 ## Start Here
 
-- [What is Relationalism?](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Relationalism%3F.md)
+RDG-MFE-Q begins with two foundational concepts: **Relationalism** and **Dynamism**.
 
-Relationalism is the philosophical foundation of RDG-MFE-Q.
+1. [What is Relationalism?](./What%20is%20Relationalism%3F.md)
+2. [What is Dynamism?](./What%20is%20Dynamism%3F.md)
 
-It introduces the core ideas of distinction, relation, dynamics, invariants, geometry, and projection, and explains the relational chain from which the RDG-MFE-Q framework is constructed.
+**Relationalism** introduces distinctions, relations, dynamics, invariants, and emergent geometry. It explains how relational structure is identified and how models arise as projections of that structure.
 
-New readers should begin here before continuing to the more technical components of the framework.
+**Dynamism** examines how relations remain active, maintain stability, respond to asymmetry, and transition between stable regimes. It demonstrates why stability does not require stillness and why geometry alone cannot fully describe an evolving system.
+
+Together, these papers introduce the fundamental progression:
+
+Distinction → Relation → Dynamics → Invariant → Geometry → Projection → Model
+
+**Geometry is derived. Dynamics is fundamental. Closure does not necessarily terminate dynamics.**
+
+New readers should begin with Relationalism, continue with Dynamism, and then explore the technical RDG, MFE, Q, and compiler documentation.
+
+> **Local closure. Open horizon. Welcome to reality.**
 
 ---
 

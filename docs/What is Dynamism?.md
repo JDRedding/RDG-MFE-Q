@@ -9,7 +9,7 @@ These following simple observations establish three fundamental principles:
 2. Dynamics can maintain closure without changing its observable form.
 3. Asymmetry can alter dynamics and, under suitable conditions, produce transitions between stable regimes.
 
-The lesson is straightforward. A stable structure is not necessarily an inactive structure. A static representation is not necessarily a complete description. And a system can remain dynamically active even when its observable relationships appear unchanged.
+The lesson is straightforward. A stable structure is not necessarily an inactive structure. A static representation is not necessarily a complete description. And a system can remain dynamically active even when its observable relationships appear unchanged. Readers familiar with dynamics, can move forward to [Relational Mathematics](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/rdg/Relational%20Dynamic%20Geometry%20Algebra%20(RDGA).md).
 
 > **Closure does not necessarily terminate dynamics. Dynamics can maintain closure.**
 

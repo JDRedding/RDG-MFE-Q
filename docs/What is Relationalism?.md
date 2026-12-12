@@ -7,7 +7,7 @@ Relationalism is the view that relations are more fundamental than objects, loca
 Knowledge advances by discovering distinctions, relations, dynamics, and invariants before constructing objects, spaces, and models.
 
 ### Perspective
-Define the mathematical spaces and symbols used throughout the relational framework.
+This perspective defines the spaces used throughout the relational framework.
 
 ```text
 Reality is better understood through distinctions,

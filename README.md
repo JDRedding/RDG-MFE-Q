@@ -2,14 +2,37 @@
 
 ## Start Here
 
+RDG-MFE-Q begins with two fundamental ideas: **Relationalism** and **Dynamism**.
+
 - [What is Relationalism?](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Relationalism%3F.md)
 - [What is Dynamism?](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Dynamism%3F.md)
 
-Relationalism and dynamism are the philosophical foundation of RDG-MFE-Q.
+**Relationalism** explains how distinctions establish relations, how relations give rise to structure, and how persistent invariants allow geometry to emerge. Objects, locations, and representations are understood as derived rather than fundamental.
 
-They introduces the core ideas of distinction, relation, dynamics, invariants, geometry, and projection, and explains the relational chain from which the RDG-MFE-Q framework is constructed.
+**Dynamism** explains how those relations remain active, maintain stability, respond to asymmetry, and transition between different regimes. A stable structure does not imply an inactive system. Dynamics can maintain closure without changing its observable form.
 
-New readers should begin here before continuing to the more technical components of the framework.
+Together, these introductions establish the conceptual foundation of RDG-MFE-Q:
+
+1. **Distinction:** Identify what differs.
+2. **Relation:** Establish how distinctions interact.
+3. **Dynamics:** Examine how relations operate and change.
+4. **Invariants:** Identify what persists through change.
+5. **Geometry:** Derive structure from persistent relational patterns.
+6. **Projection:** Construct models representing that structure.
+
+The central progression is:
+
+Distinction → Relation → Dynamics → Invariant → Geometry → Projection → Model
+
+**Geometry is derived. Dynamics is fundamental. Stability is not stillness.**
+
+These introductory papers explain the underlying ideas through simple examples before introducing the mathematical formalism, four-point Momentum Flux Engine, Q admissibility system, and compiler architecture.
+
+New readers should begin with **What is Relationalism?**, then continue to **What is Dynamism?** before exploring the technical documentation.
+
+The guiding principle is simple:
+
+> **Local closure. Open horizon. Welcome to reality.**
 
 ## Overview
 

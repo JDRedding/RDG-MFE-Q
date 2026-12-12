@@ -39,6 +39,8 @@ This is a pipeline, not a Boolean algebra. RA is the input grammar, not the fina
 
 ## **RA - RDG Table**
 
+From principles to mathematics: RDGA provides the generative algebra for constructing, transforming, and analyzing relational structures, connecting RDG geometry with dynamics and Q admissibility.
+
 | **Concept / Layer** | **Classical Relational Algebra (RA)** | **RDG / MFE / RME Framework** |
 |---|---|---|
 | **Foundational substrate** | Algebra of heterogeneous binary relations; composition, converse, identity, residuals, domain/codomain operators. | Uses RA as the underlying structural grammar; RA operators become primitives inside a dynamical ontology. |
@@ -58,6 +60,8 @@ This is a pipeline, not a Boolean algebra. RA is the input grammar, not the fina
 ---
 
 ## Core Contributions
+
+RDGA is the algebraic foundation of Relational Dynamic Geometry. It uses relational generators, composition, domain and codomain constructions, and structured mappings to express relational structure mathematically, connecting SID geometry, PED evaluation, and Q admissibility.
 
 **Domain Construction:** Provides purely relational formulas for extracting domains and codomains without set notation:
 

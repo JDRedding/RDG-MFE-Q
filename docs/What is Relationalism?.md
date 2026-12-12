@@ -4,7 +4,7 @@
 
 Relationalism is the view that relations are more fundamental than objects, locations, coordinates, and representations. Objects are stabilized patterns of relations. Geometry is stabilized relational structure. Location is derived rather than fundamental. Models are projections of relational structure.
 
-Knowledge advances by discovering distinctions, relations, dynamics, and invariants before constructing objects, spaces, and models. Readers acquiatned with relationalism, can move forward to [What Is Dynamism? Why Stability Does Not Mean Stillness](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Dynamism%3F.md).
+Knowledge advances by discovering distinctions, relations, dynamics, and invariants before constructing objects, spaces, and models. Readers acquainted with relationalism, can move forward to [What Is Dynamism? Why Stability Does Not Mean Stillness](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Dynamism%3F.md).
 
 ### Perspective
 This perspective defines the spaces used throughout the relational framework.

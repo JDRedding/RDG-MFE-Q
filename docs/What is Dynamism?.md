@@ -3,8 +3,6 @@
 
 ## An Introduction to Relational Dynamics
 
-**JD Redding** | Relationalism | RDGMFEQ
-
 These following simple observations establish three fundamental principles:
 
 1. Stability does not require stillness.

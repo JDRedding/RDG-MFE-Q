@@ -1,5 +1,15 @@
 # RDG-MFE-Q
 
+## Start Here
+
+- [What is Relationalism?](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Relationalism%3F.md)
+
+Relationalism is the philosophical foundation of RDG-MFE-Q.
+
+It introduces the core ideas of distinction, relation, dynamics, invariants, geometry, and projection, and explains the relational chain from which the RDG-MFE-Q framework is constructed.
+
+New readers should begin here before continuing to the more technical components of the framework.
+
 ## Overview
 
 RDG-MFE-Q is a research framework organized around relational structure, dynamic processes, admissibility, portability, and reconstruction.

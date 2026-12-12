@@ -1,5 +1,7 @@
 # RELATIONAL MATHEMATICS
 
+Relational Dynamic Geometry Algebra (RDGA) provides the mathematical language for constructing, combining, and transforming relational structures. Building on Relationalism and Dynamism, it develops relational generators, algebraic representations, and mappings that connect structural geometry with dynamic evaluation and admissibility.
+
 ## Ontological Scope
 
 This document develops **Relational Dynamic Geometry Algebra (RDGA)**, the algebraic layer of the broader Relational Dynamic Geometry (RDG) framework. RDGA provides the symbolic, relational, and operator-theoretic machinery used to represent and manipulate relational structures. It is not intended to be a complete statement of the RDG ontology.

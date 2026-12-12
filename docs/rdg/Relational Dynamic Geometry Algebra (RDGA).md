@@ -5,7 +5,7 @@
 
 ## Ontological Scope
 
-This document develops Relational Dynamic Geometry Algebra (RDGA), the algebraic layer of the broader Relational Dynamic Geometry (RDG) framework. RDGA provides the symbolic, relational, and operator-theoretic machinery used to represent and manipulate relational structures. It is not intended to be a complete statement of the RDG ontology.
+This document develops **Relational Dynamic Geometry Algebra (RDGA)**, the algebraic layer of the broader Relational Dynamic Geometry (RDG) framework. RDGA provides the symbolic, relational, and operator-theoretic machinery used to represent and manipulate relational structures. It is not intended to be a complete statement of the RDG ontology.
 
 The full RDG framework includes closure-theoretic, geometric, dynamical, evaluative, and evolutionary components that extend beyond the algebra developed here. In particular, the SID triad (Structure, Interaction, Dynamics) should not be identified with its algebraic representation. Within RDG, SID functions as a primitive closure object, whereas RDGA provides one formal language for expressing and analyzing its behavior.
 

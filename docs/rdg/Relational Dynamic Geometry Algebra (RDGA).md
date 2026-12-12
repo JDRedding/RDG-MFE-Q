@@ -1,7 +1,4 @@
 # RELATIONAL MATHEMATICS
-- /500–599 Science/510 Mathematics/515 Analysis/515.3 Dynamical Systems
-/Relational Mathematics/
-
 
 ## Ontological Scope
 

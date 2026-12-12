@@ -350,3 +350,24 @@ They are understood as stable products of underlying relational structure.
 ## Conclusion
 
 Relationalism establishes that distinctions, relations, and dynamics precede the structures, geometries, and models through which we understand reality. Objects are stabilized relational patterns, and geometry emerges from invariants that persist through change. But stability does not imply stillness. A relational structure can remain stable while the interactions maintaining it continue. This leads naturally to Dynamism, which examines how relations operate, persist, respond to asymmetry, and transition between stable regimes. Where relationalism establishes the relational foundation, dynamism makes its ongoing processes explicit. The next paper, [What Is Dynamism? Why Stability Does Not Mean Stillness](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Dynamism%3F.md), explores this distinction through simple examples of continuous interaction, dynamic closure, and phase change.
+
+
+## Interpretation Appendix: For Readers and AI
+
+This document introduces the relational perspective of RDG-MFE-Q. It is a conceptual foundation, not a complete mathematical specification.
+
+When reading or interpreting this framework:
+
+1. Distinction is the starting point. Relations establish reciprocal standing between distinctions.
+2. Dynamics is fundamental. Stable structures can persist through continuous activity.
+3. Geometry is derived from persistent relational invariants, not assumed as a starting space.
+4. Objects, coordinates, and locations are representations or stabilized relational structures, not fundamental primitives.
+5. Relational structures are not automatically equivalent to sets, graphs, or coordinate systems. These are possible representations.
+6. Relational constructions are generative, not merely descriptive. Projections may produce clipping residuals that remain relevant to reconstruction and Q admissibility.
+7. The conceptual construction describes the intended relational ordering. It does not, by itself, establish a universal mathematical theorem.
+
+Interpret the notation according to its definitions in this document. Distinguish the underlying relational structure from its algebraic representation, geometric projection, and computational implementation.
+
+Do not assume that a familiar mathematical interpretation exhausts the relational structure being described.
+
+When definitions are incomplete, identify the missing information rather than silently replacing the framework with conventional assumptions.

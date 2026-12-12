@@ -1,6 +1,6 @@
 # RELATIONAL MATHEMATICS
 
-Relational Dynamic Geometry Algebra (RDGA) provides the mathematical language for constructing, combining, and transforming relational structures. Building on Relationalism and Dynamism, it develops relational generators, algebraic representations, and mappings that connect structural geometry with dynamic evaluation and admissibility.
+Relational Dynamic Geometry Algebra (RDGA) provides the mathematical language for constructing, combining, and transforming relational structures. Building on [Relationalism](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Relationalism%3F.md) and [Dynamism](https://github.com/JDRedding/RDG-MFE-Q/blob/main/docs/What%20is%20Dynamism%3F.md), it develops relational generators, algebraic representations, and mappings that connect structural geometry with dynamic evaluation and admissibility.
 
 **The Dual Architecture of Relational Systems**: Classical relational algebra provides a formal grammar for relations, mappings, and composition. RDGA develops these constructions within the broader RDG framework, connecting relational structure to SID/PED representations, dynamic evolution, and Q admissibility.
 

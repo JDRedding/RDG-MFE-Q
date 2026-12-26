@@ -403,6 +403,31 @@ Interpretation:
 ============================================================
 END OF OPTIONAL ENHANCEMENTS
 ============================================================
+============================================================
+PHASE, LEAD-LAG, AND TEMPORAL GENERATIVE EXTENSION
+============================================================
+Reference: hase, Lead-Lag, and Temporal Generative Machinery.md
+
+Scope: Optional temporal analysis and generative extension of 
+the canonical MFE/PED engine, including phase construction,
+lead-lag estimation, synchronization, temporal coupling, 
+delayed feedback, and reverse reconstruction. The canonical 
+MFE state remains: E = (M, F, M_bar, F_bar) PED remains 
+internal to MFE: PED(E) = (P(E), Eval(E), D_slice(E)) Temporal
+relationships are recovered from source dynamics. Phase is
+constructed only when cyclic structure is justified. Lead-lag 
+does not automatically imply phase or causation. The extension
+preserves bipolar generation, PED coupling, SID/MFE typed 
+correspondence, and reconstruction information. It does not 
+introduce an independent phase engine, replace canonical MFE 
+generators, or require an external metric. Q and Gamma are
+referenced only through separately declared interfaces and are 
+not incorporated into this specification. The extension is 
+optional and must not be treated as a prerequisite for ordinary 
+MFE/PED execution.
+============================================================
+END OF PHASE, LEAD-LAG, AND TEMPORAL GENERATIVE EXTENSION
+============================================================
 ------------------------------------------------------------
 END OF FILE
 ============================================================

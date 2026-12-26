@@ -197,7 +197,7 @@ $$
 Estimated lag:
 
 $$
-\tau_{ij}^{*}\in*{arg\,max}_{\tau\in\mathcal T_{\mathrm{lag}}}R_{ij}(\tau)
+\tau_{ij}^{\*}\in\*{arg\,max}_{\tau\in\mathcal T_{\mathrm{lag}}}R_{ij}(\tau)
 $$
 
 Here $\mathcal T_{\mathrm{lag}}$ is the admissible lag domain.

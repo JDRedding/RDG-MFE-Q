@@ -149,7 +149,7 @@ $$
 For $z(t)\neq0$, define candidate phase:
 
 $$
-\phi(t)=\operatorname{atan2}(v(t)-v_c,u(t)-u_c)
+\phi(t)={atan2}(v(t)-v_c,u(t)-u_c)
 $$
 
 Unwrapped phase rate:
@@ -161,13 +161,13 @@ $$
 Relative phase:
 
 $$
-\Delta\phi_{ij}(t)=\operatorname{wrap}(\phi_i(t)-\phi_j(t))
+\Delta\phi_{ij}(t)={wrap}(\phi_i(t)-\phi_j(t))
 $$
 
 Using the interval $(-\pi,\pi]$:
 
 $$
-\operatorname{wrap}(\theta)=\theta-2\pi\left\lceil\frac{\theta-\pi}{2\pi}\right\rceil
+{wrap}(\theta)=\theta-2\pi\left\lceil\frac{\theta-\pi}{2\pi}\right\rceil
 $$
 
 A geometric angle need not be a uniformly advancing dynamical phase. Alternative phase constructions may be required for noncircular or nonlinear cycles.
@@ -197,7 +197,7 @@ $$
 Estimated lag:
 
 $$
-\tau_{ij}^{*}\in\operatorname*{arg\,max}_{\tau\in\mathcal T_{\mathrm{lag}}}R_{ij}(\tau)
+\tau_{ij}^{*}\in*{arg\,max}_{\tau\in\mathcal T_{\mathrm{lag}}}R_{ij}(\tau)
 $$
 
 Here $\mathcal T_{\mathrm{lag}}$ is the admissible lag domain.
@@ -345,23 +345,23 @@ For $d=0$, the history consists only of $E_t$.
 Define completed SID paths and MFE transitions:
 
 $$
-J\subseteq\operatorname{Path}_D(G)\times\operatorname{Trans}_{\Phi}(E)
+J\subseteq{Path}_D(G)\times{Trans}_{\Phi}(E)
 $$
 
 Let:
 
 $$
-h:\operatorname{Obj}(G)\rightarrow D_{\mathrm{MFE}}
+h:{Obj}(G)\rightarrow D_{\mathrm{MFE}}
 $$
 
 For $p:a\leadsto b$ and associated transition $\tau$:
 
 $$
-J(p,\tau)\Rightarrow\operatorname{src}(\tau)=h(a)
+J(p,\tau)\Rightarrow{src}(\tau)=h(a)
 $$
 
 $$
-J(p,\tau)\Rightarrow\operatorname{tgt}(\tau)=h(b)
+J(p,\tau)\Rightarrow{tgt}(\tau)=h(b)
 $$
 
 For a declared temporal ordering function $\mathsf T$, test:
@@ -375,7 +375,7 @@ The ordering relation, time convention, and treatment of simultaneous transition
 For phase-bearing paths with a justified SID phase valuation:
 
 $$
-r_{\phi}=\operatorname{wrap}(\Delta\phi_{\mathrm{SID}}-\Delta\phi_{\mathrm{MFE}})
+r_{\phi}={wrap}(\Delta\phi_{\mathrm{SID}}-\Delta\phi_{\mathrm{MFE}})
 $$
 
 Here $r_{\phi}$ is the phase correspondence residual.

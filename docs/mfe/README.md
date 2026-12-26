@@ -169,12 +169,16 @@ PED
       ⇄
 MFE
 ```
+
 ---
 
-### Phase, Lead-Lag, and Temporal Generative Machinery 
-Phase-Lead-Lag-Temporal-Generative-Machinery.md
+## Phase, Lead-Lag, and Temporal Generative Machinery
 
-- Optional MFE temporal extension covering phase generation, lead-lag relationships, synchronization, coupled oscillations, delayed feedback, SID/MFE temporal correspondence, Q/Gamma compatibility, and reverse reconstruction. Temporal relationships are extracted from source dynamics; phase coordinates are introduced only where cyclic structure permits. The extension preserves the complete bipolar MFE state and internal PED triad without replacing their canonical generators.
+[Phase, Lead-Lag, and Temporal Generative Machinery](Phase-Lead-Lag-Temporal-Generative-Machinery.md)
+
+Optional MFE temporal extension covering phase generation, lead-lag relationships, synchronization, coupled oscillations, delayed feedback, SID/MFE temporal correspondence, Q/Gamma compatibility, and reverse reconstruction.
+
+Temporal relationships are derived from source dynamics. Phase coordinates are introduced only where cyclic structure permits. The extension preserves the complete bipolar MFE state and internal PED triad without replacing their canonical generators.
 
 ---
 

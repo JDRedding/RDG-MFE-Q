@@ -1,4 +1,4 @@
->>SOURCE FORMAT FREE
+       >>SOURCE FORMAT FREE
 identification division.
 program-id. RDGMFEQ.
 
@@ -18,29 +18,70 @@ working-storage section.
    05 d-delta usage float-long occurs 4.
    05 d-output usage float-long occurs 4.
 
-01 sid-reconstruction.
+01 sid-state.
    05 sid-next usage float-long occurs 4.
 
-01 ped-data.
-   05 ped-power usage float-long.
-   05 ped-eval usage float-long.
-   05 counter-m-target usage float-long.
-   05 counter-f-target usage float-long.
+01 ped-power usage float-long.
+01 ped-eval usage float-long.
 
 01 theta-m usage float-long value 0.5.
 01 theta-f usage float-long value 0.5.
 01 tolerance usage float-long value 0.000001.
+01 cycle-tolerance usage float-long value 0.000001.
 01 state-bound usage float-long value 1000.
+01 total-bound usage float-long value 1000.
 
-01 residual usage float-long.
+01 b-value usage float-long.
+01 c-value usage float-long.
+01 t-value usage float-long.
+
+01 b-direct usage float-long.
+01 c-direct usage float-long.
+01 t-direct usage float-long.
+
+01 state-residual usage float-long.
 01 max-residual usage float-long value 0.
-01 total-state usage float-long.
+01 b-residual usage float-long.
+01 c-residual usage float-long.
+01 t-residual usage float-long.
 
+01 b-min usage float-long.
+01 b-max usage float-long.
+01 c-min usage float-long.
+01 c-max usage float-long.
+01 t-min usage float-long.
+01 t-max usage float-long.
+
+*> History includes initial state and 100 steps.
+01 state-history.
+   05 history-row occurs 101.
+      10 history-x usage float-long occurs 4.
+
+01 history-count binary-long value 0.
+01 history-index binary-long.
+01 history-slot binary-long.
+01 earlier-step binary-long.
 01 n binary-long.
 01 j binary-long.
+01 k binary-long.
+
+01 step-count binary-long value 100.
 01 admitted binary-long value 0.
 01 rejected binary-long value 0.
 01 q-pass binary-long.
+01 report-step binary-long.
+
+*> Cycle-return tracking
+01 cycle-distance usage float-long.
+01 component-distance usage float-long.
+01 best-distance usage float-long
+    value 1.0E+30.
+01 best-length binary-long value 0.
+01 candidate-length binary-long.
+01 cycle-count binary-long value 0.
+01 first-cycle-step binary-long value 0.
+01 first-cycle-length binary-long value 0.
+01 min-cycle-length binary-long value 2.
 
 procedure division.
 main.
@@ -49,14 +90,35 @@ main.
     move 0.1 to x(3)
     move 0.1 to x(4)
 
-    display "RDGMFEQ FOUR-CHANNEL MFE TEST"
-    display "M F COUNTER-M COUNTER-F"
+    compute b-min = x(1) - x(2)
+    move b-min to b-max
 
-    perform varying n from 1 by 1 until n > 10
+    compute c-min = x(3) + x(4)
+    move c-min to c-max
+
+    compute t-min = x(1) + x(2) + x(3) + x(4)
+    move t-min to t-max
+
+    *> Store initial state as step zero.
+    move 1 to history-count
+    perform varying j from 1 by 1 until j > 4
+        move x(j) to history-x(1, j)
+    end-perform
+
+    display "RDGMFEQ FOUR-CHANNEL CYCLE TEST"
+    display "B = M - F"
+    display "C = CM + CF"
+    display "T = M + F + CM + CF"
+    display "CYCLE TOLERANCE " cycle-tolerance
+
+    perform varying n from 1 by 1
+        until n > step-count
+
         perform load-state
         perform sid-construction
         perform ped-construction
         perform d-kernel
+        perform invariant-check
         perform q-check
 
         if q-pass = 0
@@ -70,25 +132,53 @@ main.
         end-perform
 
         add 1 to admitted
+        perform update-ranges
 
-        compute total-state =
-            x(1) + x(2) + x(3) + x(4)
+        *> Compare new state with earlier states.
+        perform detect-cycle
 
-        display "STEP " n
-        display " M  " x(1)
-        display " F  " x(2)
-        display " CM " x(3)
-        display " CF " x(4)
-        display " P  " ped-power
-        display " V  " ped-eval
-        display " T  " total-state
-        display " R  " residual
-        display " Q: ADMITTED"
+        *> Store admitted state.
+        add 1 to history-count
+        perform varying j from 1 by 1 until j > 4
+            move x(j) to
+                history-x(history-count, j)
+        end-perform
+
+        compute report-step = function mod(n, 10)
+
+        if n = 1 or report-step = 0
+            perform show-state
+        end-if
     end-perform
 
+    display " "
+    display "FINAL SUMMARY"
     display "ADMITTED " admitted
     display "REJECTED " rejected
     display "MAX RESIDUAL " max-residual
+
+    display "B MIN " b-min
+    display "B MAX " b-max
+    display "C MIN " c-min
+    display "C MAX " c-max
+    display "T MIN " t-min
+    display "T MAX " t-max
+
+    display " "
+    display "CYCLE RETURN SUMMARY"
+    display "RETURN MATCHES " cycle-count
+    display "BEST DISTANCE " best-distance
+    display "BEST LENGTH " best-length
+
+    if cycle-count > 0
+        display "FIRST RETURN STEP "
+            first-cycle-step
+        display "FIRST RETURN LENGTH "
+            first-cycle-length
+    else
+        display "NO RETURN WITHIN TOLERANCE"
+    end-if
+
     goback.
 
 load-state.
@@ -97,9 +187,7 @@ load-state.
     end-perform.
 
 sid-construction.
-    *> Direct source-equation reconstruction
-    compute sid-next(1) =
-        x(1) + 1 - x(3)
+    compute sid-next(1) = x(1) + 1 - x(3)
 
     compute sid-next(2) =
         x(2) - 1 + x(4) + function sin(x(2))
@@ -118,40 +206,61 @@ ped-construction.
         function cos(x(2)) +
         function sin(x(3)) * function sin(x(3))
 
-    *> Active M and F increments
     compute d-delta(1) = 1 - x(3)
 
     compute d-delta(2) =
         -1 + x(4) + function sin(x(2))
 
-    *> Active counter-MF generators
-    compute counter-m-target =
-        function max(0, x(1) - theta-m)
-
-    compute counter-f-target =
-        function max(0, theta-f - x(2))
-
     compute d-delta(3) =
-        counter-m-target - x(3)
+        function max(0, x(1) - theta-m) - x(3)
 
     compute d-delta(4) =
-        counter-f-target - x(4).
+        function max(0, theta-f - x(2)) - x(4).
 
 d-kernel.
-    *> One shared D reconstruction kernel
     perform varying j from 1 by 1 until j > 4
         compute d-output(j) =
             d-input(j) + d-delta(j)
     end-perform.
 
+invariant-check.
+    compute b-value =
+        d-output(1) - d-output(2)
+
+    compute c-value =
+        d-output(3) + d-output(4)
+
+    compute t-value =
+        d-output(1) + d-output(2) +
+        d-output(3) + d-output(4)
+
+    compute b-direct =
+        sid-next(1) - sid-next(2)
+
+    compute c-direct =
+        sid-next(3) + sid-next(4)
+
+    compute t-direct =
+        sid-next(1) + sid-next(2) +
+        sid-next(3) + sid-next(4)
+
+    compute b-residual =
+        function abs(b-value - b-direct)
+
+    compute c-residual =
+        function abs(c-value - c-direct)
+
+    compute t-residual =
+        function abs(t-value - t-direct).
+
 q-check.
     move 1 to q-pass
-    move 0 to residual
+    move 0 to state-residual
 
     perform varying j from 1 by 1 until j > 4
-        compute residual =
+        compute state-residual =
             function max(
-                residual,
+                state-residual,
                 function abs(
                     sid-next(j) - d-output(j)
                 )
@@ -162,10 +271,91 @@ q-check.
         end-if
     end-perform
 
-    if residual > tolerance
+    if function abs(t-value) > total-bound
         move 0 to q-pass
     end-if
 
-    if residual > max-residual
-        move residual to max-residual
+    compute state-residual =
+        function max(
+            state-residual,
+            b-residual,
+            c-residual,
+            t-residual
+        )
+
+    if state-residual > tolerance
+        move 0 to q-pass
+    end-if
+
+    if state-residual > max-residual
+        move state-residual to max-residual
     end-if.
+
+update-ranges.
+    compute b-min = function min(b-min, b-value)
+    compute b-max = function max(b-max, b-value)
+    compute c-min = function min(c-min, c-value)
+    compute c-max = function max(c-max, c-value)
+    compute t-min = function min(t-min, t-value)
+    compute t-max = function max(t-max, t-value).
+
+detect-cycle.
+    *> Earlier step k is stored in slot k+1.
+    *> Compare against all eligible earlier states.
+    perform varying history-index from 1 by 1
+        until history-index > history-count
+
+        compute candidate-length =
+            n - (history-index - 1)
+
+        if candidate-length >= min-cycle-length
+            move 0 to cycle-distance
+
+            perform varying k from 1 by 1 until k > 4
+                compute component-distance =
+                    function abs(
+                        x(k) -
+                        history-x(history-index, k)
+                    )
+
+                compute cycle-distance =
+                    function max(
+                        cycle-distance,
+                        component-distance
+                    )
+            end-perform
+
+            if cycle-distance < best-distance
+                move cycle-distance to best-distance
+                move candidate-length to best-length
+            end-if
+
+            if cycle-distance <= cycle-tolerance
+                add 1 to cycle-count
+
+                if first-cycle-step = 0
+                    move n to first-cycle-step
+                    move candidate-length
+                        to first-cycle-length
+                end-if
+
+                compute earlier-step = history-index - 1
+                display "CYCLE RETURN AT STEP " n
+                display "  EARLIER STEP " earlier-step
+                display "  LENGTH " candidate-length
+                display "  DISTANCE " cycle-distance
+            end-if
+        end-if
+    end-perform.
+
+show-state.
+    display "STEP " n
+    display " M  " x(1)
+    display " F  " x(2)
+    display " CM " x(3)
+    display " CF " x(4)
+    display " B  " b-value
+    display " C  " c-value
+    display " T  " t-value
+    display " R  " state-residual
+    display " Q: ADMITTED".

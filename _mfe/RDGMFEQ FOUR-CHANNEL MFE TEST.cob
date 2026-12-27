@@ -10,31 +10,41 @@ repository.
 data division.
 working-storage section.
 
+*> MFE state: M, F, counter-M, counter-F.
 01 mfe-state.
    05 x usage float-long occurs 4.
 
+*> Shared D interface.
 01 d-interface.
    05 d-input usage float-long occurs 4.
    05 d-delta usage float-long occurs 4.
    05 d-output usage float-long occurs 4.
 
+*> SID source-equation reconstruction.
 01 sid-state.
    05 sid-next usage float-long occurs 4.
 
+*> PED values and generated dynamic slice.
 01 ped-power usage float-long.
 01 ped-eval usage float-long.
+01 ped-slice.
+   05 velocity usage float-long occurs 4.
 
-01 theta-m usage float-long value 0.5.
-01 theta-f usage float-long value 0.5.
+*> Experimental reciprocal coupling parameters.
+01 step-size usage float-long value 0.05.
+01 pair-gain usage float-long value 0.5.
+01 counter-gain usage float-long value 0.4.
+01 damping usage float-long value 0.2.
+
 01 tolerance usage float-long value 0.000001.
 01 cycle-tolerance usage float-long value 0.000001.
 01 state-bound usage float-long value 1000.
 01 total-bound usage float-long value 1000.
 
+*> B, C, T diagnostics.
 01 b-value usage float-long.
 01 c-value usage float-long.
 01 t-value usage float-long.
-
 01 b-direct usage float-long.
 01 c-direct usage float-long.
 01 t-direct usage float-long.
@@ -52,14 +62,13 @@ working-storage section.
 01 t-min usage float-long.
 01 t-max usage float-long.
 
-*> History includes initial state and 100 steps.
+*> Initial state plus 100 admitted states.
 01 state-history.
    05 history-row occurs 101.
       10 history-x usage float-long occurs 4.
 
 01 history-count binary-long value 0.
 01 history-index binary-long.
-01 history-slot binary-long.
 01 earlier-step binary-long.
 01 n binary-long.
 01 j binary-long.
@@ -71,11 +80,10 @@ working-storage section.
 01 q-pass binary-long.
 01 report-step binary-long.
 
-*> Cycle-return tracking
+*> Full four-channel cycle-return tracking.
 01 cycle-distance usage float-long.
 01 component-distance usage float-long.
-01 best-distance usage float-long
-    value 1.0E+30.
+01 best-distance usage float-long value 1.0E+30.
 01 best-length binary-long value 0.
 01 candidate-length binary-long.
 01 cycle-count binary-long value 0.
@@ -92,20 +100,18 @@ main.
 
     compute b-min = x(1) - x(2)
     move b-min to b-max
-
     compute c-min = x(3) + x(4)
     move c-min to c-max
-
     compute t-min = x(1) + x(2) + x(3) + x(4)
     move t-min to t-max
 
-    *> Store initial state as step zero.
     move 1 to history-count
     perform varying j from 1 by 1 until j > 4
         move x(j) to history-x(1, j)
     end-perform
 
-    display "RDGMFEQ FOUR-CHANNEL CYCLE TEST"
+    display "RDGMFEQ RECIPROCAL FOUR-CHANNEL TEST"
+    display "MF AND COUNTER-MF UNIVERSALLY COUPLED"
     display "B = M - F"
     display "C = CM + CF"
     display "T = M + F + CM + CF"
@@ -133,19 +139,14 @@ main.
 
         add 1 to admitted
         perform update-ranges
-
-        *> Compare new state with earlier states.
         perform detect-cycle
 
-        *> Store admitted state.
         add 1 to history-count
         perform varying j from 1 by 1 until j > 4
-            move x(j) to
-                history-x(history-count, j)
+            move x(j) to history-x(history-count, j)
         end-perform
 
         compute report-step = function mod(n, 10)
-
         if n = 1 or report-step = 0
             perform show-state
         end-if
@@ -156,7 +157,6 @@ main.
     display "ADMITTED " admitted
     display "REJECTED " rejected
     display "MAX RESIDUAL " max-residual
-
     display "B MIN " b-min
     display "B MAX " b-max
     display "C MIN " c-min
@@ -187,18 +187,41 @@ load-state.
     end-perform.
 
 sid-construction.
-    compute sid-next(1) = x(1) + 1 - x(3)
+    *> SID structural source-equation reconstruction.
+    *> M and F generate each other.
+    *> CM and CF generate each other.
+    *> The two pairs exchange counter-influence.
+
+    compute sid-next(1) =
+        x(1) + step-size *
+        (pair-gain * x(2)
+        - counter-gain * x(3)
+        - damping * x(1))
 
     compute sid-next(2) =
-        x(2) - 1 + x(4) + function sin(x(2))
+        x(2) + step-size *
+        (pair-gain * x(1)
+        - counter-gain * x(4)
+        - damping * x(2))
 
     compute sid-next(3) =
-        function max(0, x(1) - theta-m)
+        x(3) + step-size *
+        (pair-gain * x(4)
+        + counter-gain * x(1)
+        - damping * x(3))
 
     compute sid-next(4) =
-        function max(0, theta-f - x(2)).
+        x(4) + step-size *
+        (pair-gain * x(3)
+        + counter-gain * x(2)
+        - damping * x(4)).
 
 ped-construction.
+    *> PED evaluates the current four-channel state.
+    *> Power and evaluation are diagnostic in this
+    *> specialization; the velocity uses explicit
+    *> reciprocal and cross-pair coupling.
+
     compute ped-power =
         (x(1) * x(1) + x(2) * x(2)) / 2
 
@@ -206,18 +229,34 @@ ped-construction.
         function cos(x(2)) +
         function sin(x(3)) * function sin(x(3))
 
-    compute d-delta(1) = 1 - x(3)
+    *> Dynamic slice: four active generators.
+    compute velocity(1) =
+        pair-gain * x(2)
+        - counter-gain * x(3)
+        - damping * x(1)
 
-    compute d-delta(2) =
-        -1 + x(4) + function sin(x(2))
+    compute velocity(2) =
+        pair-gain * x(1)
+        - counter-gain * x(4)
+        - damping * x(2)
 
-    compute d-delta(3) =
-        function max(0, x(1) - theta-m) - x(3)
+    compute velocity(3) =
+        pair-gain * x(4)
+        + counter-gain * x(1)
+        - damping * x(3)
 
-    compute d-delta(4) =
-        function max(0, theta-f - x(2)) - x(4).
+    compute velocity(4) =
+        pair-gain * x(3)
+        + counter-gain * x(2)
+        - damping * x(4)
+
+    perform varying j from 1 by 1 until j > 4
+        compute d-delta(j) =
+            step-size * velocity(j)
+    end-perform.
 
 d-kernel.
+    *> Shared SID.D = PED.D numerical reconstruction.
     perform varying j from 1 by 1 until j > 4
         compute d-output(j) =
             d-input(j) + d-delta(j)
@@ -226,30 +265,24 @@ d-kernel.
 invariant-check.
     compute b-value =
         d-output(1) - d-output(2)
-
     compute c-value =
         d-output(3) + d-output(4)
-
     compute t-value =
         d-output(1) + d-output(2) +
         d-output(3) + d-output(4)
 
     compute b-direct =
         sid-next(1) - sid-next(2)
-
     compute c-direct =
         sid-next(3) + sid-next(4)
-
     compute t-direct =
         sid-next(1) + sid-next(2) +
         sid-next(3) + sid-next(4)
 
     compute b-residual =
         function abs(b-value - b-direct)
-
     compute c-residual =
         function abs(c-value - c-direct)
-
     compute t-residual =
         function abs(t-value - t-direct).
 
@@ -300,8 +333,6 @@ update-ranges.
     compute t-max = function max(t-max, t-value).
 
 detect-cycle.
-    *> Earlier step k is stored in slot k+1.
-    *> Compare against all eligible earlier states.
     perform varying history-index from 1 by 1
         until history-index > history-count
 
@@ -354,6 +385,8 @@ show-state.
     display " F  " x(2)
     display " CM " x(3)
     display " CF " x(4)
+    display " P  " ped-power
+    display " V  " ped-eval
     display " B  " b-value
     display " C  " c-value
     display " T  " t-value

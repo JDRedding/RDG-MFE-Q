@@ -10,11 +10,13 @@ repository.
 data division.
 working-storage section.
 
-*> MFE state: M, F, counter-M, counter-F.
+*> E = (M, F, counter-M, counter-F).
+*> MF and counter-MF are internally reciprocal.
+*> The two complete pairs are inversely coupled.
 01 mfe-state.
    05 x usage float-long occurs 4.
 
-*> Shared D interface.
+*> One shared executable D reconstruction kernel.
 01 d-interface.
    05 d-input usage float-long occurs 4.
    05 d-delta usage float-long occurs 4.
@@ -24,17 +26,22 @@ working-storage section.
 01 sid-state.
    05 sid-next usage float-long occurs 4.
 
-*> PED values and generated dynamic slice.
+*> PED and four-channel dynamic slice.
 01 ped-power usage float-long.
 01 ped-eval usage float-long.
 01 ped-slice.
    05 velocity usage float-long occurs 4.
 
-*> Experimental reciprocal coupling parameters.
+*> Reciprocal transfer parameters.
+*> Values are experimental, not canonical constants.
 01 step-size usage float-long value 0.05.
 01 pair-gain usage float-long value 0.5.
 01 counter-gain usage float-long value 0.4.
-01 damping usage float-long value 0.2.
+
+*> Pair averages and inverse inter-pair transfer.
+01 active-mean usage float-long.
+01 counter-mean usage float-long.
+01 pair-transfer usage float-long.
 
 01 tolerance usage float-long value 0.000001.
 01 cycle-tolerance usage float-long value 0.000001.
@@ -48,6 +55,14 @@ working-storage section.
 01 b-direct usage float-long.
 01 c-direct usage float-long.
 01 t-direct usage float-long.
+
+*> Additional bipolar balance diagnostics.
+01 pair-balance usage float-long.
+01 counter-balance usage float-long.
+01 bipolar-balance usage float-long.
+01 initial-total usage float-long.
+01 total-drift usage float-long.
+01 max-total-drift usage float-long value 0.
 
 01 state-residual usage float-long.
 01 max-residual usage float-long value 0.
@@ -98,29 +113,33 @@ main.
     move 0.1 to x(3)
     move 0.1 to x(4)
 
+    compute initial-total =
+        x(1) + x(2) + x(3) + x(4)
+
     compute b-min = x(1) - x(2)
     move b-min to b-max
     compute c-min = x(3) + x(4)
     move c-min to c-max
-    compute t-min = x(1) + x(2) + x(3) + x(4)
-    move t-min to t-max
+    move initial-total to t-min t-max
 
     move 1 to history-count
     perform varying j from 1 by 1 until j > 4
         move x(j) to history-x(1, j)
     end-perform
 
-    display "RDGMFEQ RECIPROCAL FOUR-CHANNEL TEST"
-    display "MF AND COUNTER-MF UNIVERSALLY COUPLED"
+    display "RDGMFEQ BIPOLAR RECIPROCAL TEST"
+    display "MF <-> COUNTER-MF INVERSE COUPLING"
     display "B = M - F"
     display "C = CM + CF"
     display "T = M + F + CM + CF"
+    display "INITIAL T " initial-total
     display "CYCLE TOLERANCE " cycle-tolerance
 
     perform varying n from 1 by 1
         until n > step-count
 
         perform load-state
+        perform construct-coupling
         perform sid-construction
         perform ped-construction
         perform d-kernel
@@ -157,6 +176,7 @@ main.
     display "ADMITTED " admitted
     display "REJECTED " rejected
     display "MAX RESIDUAL " max-residual
+    display "MAX TOTAL DRIFT " max-total-drift
     display "B MIN " b-min
     display "B MAX " b-max
     display "C MIN " c-min
@@ -186,42 +206,45 @@ load-state.
         move x(j) to d-input(j)
     end-perform.
 
+construct-coupling.
+    *> Both pairs are evaluated before state mutation.
+    compute active-mean = (x(1) + x(2)) / 2
+    compute counter-mean = (x(3) + x(4)) / 2
+
+    *> Signed inverse transfer between complete pairs.
+    *> Positive J moves influence from MF to counter-MF.
+    *> Negative J reverses that transfer.
+    compute pair-transfer =
+        counter-gain * (active-mean - counter-mean).
+
 sid-construction.
-    *> SID structural source-equation reconstruction.
-    *> M and F generate each other.
-    *> CM and CF generate each other.
-    *> The two pairs exchange counter-influence.
+    *> Direct source-equation reconstruction.
+    *> M and F mutually generate and regulate.
+    *> CM and CF mutually generate and regulate.
+    *> The common J couples the two pairs inversely.
 
     compute sid-next(1) =
         x(1) + step-size *
-        (pair-gain * x(2)
-        - counter-gain * x(3)
-        - damping * x(1))
+        (pair-gain * (x(2) - x(1))
+        - pair-transfer)
 
     compute sid-next(2) =
         x(2) + step-size *
-        (pair-gain * x(1)
-        - counter-gain * x(4)
-        - damping * x(2))
+        (pair-gain * (x(1) - x(2))
+        - pair-transfer)
 
     compute sid-next(3) =
         x(3) + step-size *
-        (pair-gain * x(4)
-        + counter-gain * x(1)
-        - damping * x(3))
+        (pair-gain * (x(4) - x(3))
+        + pair-transfer)
 
     compute sid-next(4) =
         x(4) + step-size *
-        (pair-gain * x(3)
-        + counter-gain * x(2)
-        - damping * x(4)).
+        (pair-gain * (x(3) - x(4))
+        + pair-transfer).
 
 ped-construction.
-    *> PED evaluates the current four-channel state.
-    *> Power and evaluation are diagnostic in this
-    *> specialization; the velocity uses explicit
-    *> reciprocal and cross-pair coupling.
-
+    *> Preserve the diagnostic PED quantities.
     compute ped-power =
         (x(1) * x(1) + x(2) * x(2)) / 2
 
@@ -229,26 +252,23 @@ ped-construction.
         function cos(x(2)) +
         function sin(x(3)) * function sin(x(3))
 
-    *> Dynamic slice: four active generators.
+    *> Four active reciprocal generators.
+    *> PED uses the same relational transfer J.
     compute velocity(1) =
-        pair-gain * x(2)
-        - counter-gain * x(3)
-        - damping * x(1)
+        pair-gain * (x(2) - x(1))
+        - pair-transfer
 
     compute velocity(2) =
-        pair-gain * x(1)
-        - counter-gain * x(4)
-        - damping * x(2)
+        pair-gain * (x(1) - x(2))
+        - pair-transfer
 
     compute velocity(3) =
-        pair-gain * x(4)
-        + counter-gain * x(1)
-        - damping * x(3)
+        pair-gain * (x(4) - x(3))
+        + pair-transfer
 
     compute velocity(4) =
-        pair-gain * x(3)
-        + counter-gain * x(2)
-        - damping * x(4)
+        pair-gain * (x(3) - x(4))
+        + pair-transfer
 
     perform varying j from 1 by 1 until j > 4
         compute d-delta(j) =
@@ -256,7 +276,7 @@ ped-construction.
     end-perform.
 
 d-kernel.
-    *> Shared SID.D = PED.D numerical reconstruction.
+    *> Shared numerical D realization.
     perform varying j from 1 by 1 until j > 4
         compute d-output(j) =
             d-input(j) + d-delta(j)
@@ -284,7 +304,25 @@ invariant-check.
     compute c-residual =
         function abs(c-value - c-direct)
     compute t-residual =
-        function abs(t-value - t-direct).
+        function abs(t-value - t-direct)
+
+    *> Internal and cross-pair balance.
+    compute pair-balance =
+        d-output(1) - d-output(2)
+
+    compute counter-balance =
+        d-output(3) - d-output(4)
+
+    compute bipolar-balance =
+        (d-output(1) + d-output(2)) -
+        (d-output(3) + d-output(4))
+
+    compute total-drift =
+        function abs(t-value - initial-total)
+
+    if total-drift > max-total-drift
+        move total-drift to max-total-drift
+    end-if.
 
 q-check.
     move 1 to q-pass
@@ -313,7 +351,8 @@ q-check.
             state-residual,
             b-residual,
             c-residual,
-            t-residual
+            t-residual,
+            total-drift
         )
 
     if state-residual > tolerance
@@ -390,5 +429,9 @@ show-state.
     display " B  " b-value
     display " C  " c-value
     display " T  " t-value
+    display " MF BALANCE " pair-balance
+    display " COUNTER BALANCE " counter-balance
+    display " BIPOLAR BALANCE " bipolar-balance
+    display " TOTAL DRIFT " total-drift
     display " R  " state-residual
     display " Q: ADMITTED".

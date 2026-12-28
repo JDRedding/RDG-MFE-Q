@@ -106,6 +106,13 @@ working-storage section.
 01 first-cycle-length binary-long value 0.
 01 min-cycle-length binary-long value 2.
 
+*> PED modulation parameters and generated gains.
+01 power-weight usage float-long value 0.2.
+01 eval-weight usage float-long value 0.1.
+01 ped-gain usage float-long.
+01 effective-pair-gain usage float-long.
+01 effective-counter-gain usage float-long.
+
 procedure division.
 main.
     move 0.2 to x(1)
@@ -139,6 +146,7 @@ main.
         until n > step-count
 
         perform load-state
+        perform evaluate-ped
         perform construct-coupling
         perform sid-construction
         perform ped-construction
@@ -207,67 +215,59 @@ load-state.
     end-perform.
 
 construct-coupling.
-    *> Both pairs are evaluated before state mutation.
-    compute active-mean = (x(1) + x(2)) / 2
-    compute counter-mean = (x(3) + x(4)) / 2
+    compute active-mean =
+        (x(1) + x(2)) / 2
 
-    *> Signed inverse transfer between complete pairs.
-    *> Positive J moves influence from MF to counter-MF.
-    *> Negative J reverses that transfer.
+    compute counter-mean =
+        (x(3) + x(4)) / 2
+
+    *> PED-modulated inverse bipolar transfer.
     compute pair-transfer =
-        counter-gain * (active-mean - counter-mean).
+        effective-counter-gain *
+        (active-mean - counter-mean).
 
 sid-construction.
-    *> Direct source-equation reconstruction.
-    *> M and F mutually generate and regulate.
-    *> CM and CF mutually generate and regulate.
-    *> The common J couples the two pairs inversely.
+    *> Equation-first structural reconstruction.
+    *> All four channels share PED-modulated gains.
 
     compute sid-next(1) =
         x(1) + step-size *
-        (pair-gain * (x(2) - x(1))
+        (effective-pair-gain * (x(2) - x(1))
         - pair-transfer)
 
     compute sid-next(2) =
         x(2) + step-size *
-        (pair-gain * (x(1) - x(2))
+        (effective-pair-gain * (x(1) - x(2))
         - pair-transfer)
 
     compute sid-next(3) =
         x(3) + step-size *
-        (pair-gain * (x(4) - x(3))
+        (effective-pair-gain * (x(4) - x(3))
         + pair-transfer)
 
     compute sid-next(4) =
         x(4) + step-size *
-        (pair-gain * (x(3) - x(4))
+        (effective-pair-gain * (x(3) - x(4))
         + pair-transfer).
 
 ped-construction.
-    *> Preserve the diagnostic PED quantities.
-    compute ped-power =
-        (x(1) * x(1) + x(2) * x(2)) / 2
+    *> PED generates the four-channel dynamic slice.
+    *> Power and Evaluation now affect the update.
 
-    compute ped-eval =
-        function cos(x(2)) +
-        function sin(x(3)) * function sin(x(3))
-
-    *> Four active reciprocal generators.
-    *> PED uses the same relational transfer J.
     compute velocity(1) =
-        pair-gain * (x(2) - x(1))
+        effective-pair-gain * (x(2) - x(1))
         - pair-transfer
 
     compute velocity(2) =
-        pair-gain * (x(1) - x(2))
+        effective-pair-gain * (x(1) - x(2))
         - pair-transfer
 
     compute velocity(3) =
-        pair-gain * (x(4) - x(3))
+        effective-pair-gain * (x(4) - x(3))
         + pair-transfer
 
     compute velocity(4) =
-        pair-gain * (x(3) - x(4))
+        effective-pair-gain * (x(3) - x(4))
         + pair-transfer
 
     perform varying j from 1 by 1 until j > 4
@@ -276,7 +276,6 @@ ped-construction.
     end-perform.
 
 d-kernel.
-    *> Shared numerical D realization.
     perform varying j from 1 by 1 until j > 4
         compute d-output(j) =
             d-input(j) + d-delta(j)
@@ -418,6 +417,29 @@ detect-cycle.
         end-if
     end-perform.
 
+evaluate-ped.
+    *> Canonical active power and selected potential.
+    compute ped-power =
+        (x(1) * x(1) + x(2) * x(2)) / 2
+
+    compute ped-eval =
+        function cos(x(2)) +
+        function sin(x(3)) * function sin(x(3))
+
+    *> Bounded positive PED modulation.
+    compute ped-gain =
+        1 +
+        power-weight *
+        (ped-power / (1 + ped-power)) +
+        eval-weight *
+        (ped-eval / (1 + function abs(ped-eval)))
+
+    compute effective-pair-gain =
+        pair-gain * ped-gain
+
+    compute effective-counter-gain =
+        counter-gain * ped-gain.
+
 show-state.
     display "STEP " n
     display " M  " x(1)
@@ -433,5 +455,9 @@ show-state.
     display " COUNTER BALANCE " counter-balance
     display " BIPOLAR BALANCE " bipolar-balance
     display " TOTAL DRIFT " total-drift
+    display " PED GAIN " ped-gain
+    display " PAIR GAIN " effective-pair-gain
+    display " COUNTER GAIN " effective-counter-gain
+    display " BIPOLAR TRANSFER " pair-transfer
     display " R  " state-residual
     display " Q: ADMITTED".

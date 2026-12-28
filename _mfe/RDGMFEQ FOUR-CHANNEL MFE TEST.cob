@@ -10,39 +10,65 @@ repository.
 data division.
 working-storage section.
 
-*> E = (M, F, counter-M, counter-F).
+*> SOURCE EQUATION:
+*> E(next) = E + h * g(E) * A * E
+*> E = (M, F, CM, CF)
 *> MF and counter-MF are internally reciprocal.
 *> The two complete pairs are inversely coupled.
+*> Coefficients are experimental test parameters.
+
+01 source-parameters.
+   05 step-size usage float-long value 0.05.
+   05 pair-gain usage float-long value 0.5.
+   05 counter-gain usage float-long value 0.4.
+   05 power-weight usage float-long value 0.2.
+   05 eval-weight usage float-long value 0.1.
+
+*> One authoritative source coupling matrix.
+01 source-matrix.
+   05 source-row occurs 4.
+      10 source-a usage float-long occurs 4.
+
+*> SID extracted relational coefficients.
+01 sid-matrix.
+   05 sid-row occurs 4.
+      10 sid-a usage float-long occurs 4.
+
+*> Four-channel MFE state.
 01 mfe-state.
    05 x usage float-long occurs 4.
 
-*> One shared executable D reconstruction kernel.
+*> Shared executable D interface.
 01 d-interface.
    05 d-input usage float-long occurs 4.
    05 d-delta usage float-long occurs 4.
    05 d-output usage float-long occurs 4.
 
-*> SID source-equation reconstruction.
-01 sid-state.
-   05 sid-next usage float-long occurs 4.
+*> Source-equation reconstruction.
+01 source-reconstruction.
+   05 reference-x usage float-long occurs 4.
 
-*> PED and four-channel dynamic slice.
-01 ped-power usage float-long.
-01 ped-eval usage float-long.
+*> PED dynamic slice.
 01 ped-slice.
    05 velocity usage float-long occurs 4.
 
-*> Reciprocal transfer parameters.
-*> Values are experimental, not canonical constants.
-01 step-size usage float-long value 0.05.
-01 pair-gain usage float-long value 0.5.
-01 counter-gain usage float-long value 0.4.
+01 ped-power usage float-long.
+01 ped-eval usage float-long.
+01 ped-gain usage float-long.
+01 effective-pair-gain usage float-long.
+01 effective-counter-gain usage float-long.
 
-*> Pair averages and inverse inter-pair transfer.
+01 half-counter usage float-long.
+01 row-sum usage float-long.
+01 column-sum usage float-long.
+01 matrix-residual usage float-long value 0.
+
+*> Pair coupling diagnostics.
 01 active-mean usage float-long.
 01 counter-mean usage float-long.
 01 pair-transfer usage float-long.
 
+*> Numerical Q parameters.
 01 tolerance usage float-long value 0.000001.
 01 cycle-tolerance usage float-long value 0.000001.
 01 state-bound usage float-long value 1000.
@@ -56,10 +82,10 @@ working-storage section.
 01 c-direct usage float-long.
 01 t-direct usage float-long.
 
-*> Additional bipolar balance diagnostics.
 01 pair-balance usage float-long.
 01 counter-balance usage float-long.
 01 bipolar-balance usage float-long.
+
 01 initial-total usage float-long.
 01 total-drift usage float-long.
 01 max-total-drift usage float-long value 0.
@@ -70,6 +96,7 @@ working-storage section.
 01 c-residual usage float-long.
 01 t-residual usage float-long.
 
+*> Observed diagnostic ranges.
 01 b-min usage float-long.
 01 b-max usage float-long.
 01 c-min usage float-long.
@@ -85,7 +112,9 @@ working-storage section.
 01 history-count binary-long value 0.
 01 history-index binary-long.
 01 earlier-step binary-long.
+
 01 n binary-long.
+01 i binary-long.
 01 j binary-long.
 01 k binary-long.
 
@@ -106,14 +135,8 @@ working-storage section.
 01 first-cycle-length binary-long value 0.
 01 min-cycle-length binary-long value 2.
 
-*> PED modulation parameters and generated gains.
-01 power-weight usage float-long value 0.2.
-01 eval-weight usage float-long value 0.1.
-01 ped-gain usage float-long.
-01 effective-pair-gain usage float-long.
-01 effective-counter-gain usage float-long.
-
 procedure division.
+
 main.
     move 0.2 to x(1)
     move 0.3 to x(2)
@@ -125,32 +148,47 @@ main.
 
     compute b-min = x(1) - x(2)
     move b-min to b-max
+
     compute c-min = x(3) + x(4)
     move c-min to c-max
-    move initial-total to t-min t-max
 
+    move initial-total to t-min
+    move initial-total to t-max
+
+    *> Construct source artifact once.
+    perform define-source-equation
+    perform extract-sid
+    perform validate-source-matrix
+
+    display "RDGMFEQ EQUATION-FIRST BIPOLAR TEST"
+    display "SOURCE: E' = E + H*G(E)*A*E"
+    display "MF <-> COUNTER-MF INVERSE COUPLING"
+    display "SID MATRIX EXTRACTED"
+    display "PED DYNAMIC SLICE ENABLED"
+    display "SHARED D KERNEL ENABLED"
+    display "INITIAL T " initial-total
+    display "MATRIX RESIDUAL " matrix-residual
+    display "CYCLE TOLERANCE " cycle-tolerance
+
+    if matrix-residual > tolerance
+        display "SOURCE MATRIX VALIDATION FAILED"
+        goback
+    end-if
+
+    *> Store step zero.
     move 1 to history-count
     perform varying j from 1 by 1 until j > 4
         move x(j) to history-x(1, j)
     end-perform
-
-    display "RDGMFEQ BIPOLAR RECIPROCAL TEST"
-    display "MF <-> COUNTER-MF INVERSE COUPLING"
-    display "B = M - F"
-    display "C = CM + CF"
-    display "T = M + F + CM + CF"
-    display "INITIAL T " initial-total
-    display "CYCLE TOLERANCE " cycle-tolerance
 
     perform varying n from 1 by 1
         until n > step-count
 
         perform load-state
         perform evaluate-ped
-        perform construct-coupling
-        perform sid-construction
-        perform ped-construction
-        perform d-kernel
+        perform construct-ped-slice
+        perform shared-d-kernel
+        perform reconstruct-source
         perform invariant-check
         perform q-check
 
@@ -160,20 +198,24 @@ main.
             exit perform
         end-if
 
+        *> Realize only admitted states.
         perform varying j from 1 by 1 until j > 4
             move d-output(j) to x(j)
         end-perform
 
         add 1 to admitted
+
         perform update-ranges
         perform detect-cycle
 
+        *> Store admitted state.
         add 1 to history-count
         perform varying j from 1 by 1 until j > 4
             move x(j) to history-x(history-count, j)
         end-perform
 
         compute report-step = function mod(n, 10)
+
         if n = 1 or report-step = 0
             perform show-state
         end-if
@@ -183,8 +225,10 @@ main.
     display "FINAL SUMMARY"
     display "ADMITTED " admitted
     display "REJECTED " rejected
+    display "MATRIX RESIDUAL " matrix-residual
     display "MAX RESIDUAL " max-residual
     display "MAX TOTAL DRIFT " max-total-drift
+
     display "B MIN " b-min
     display "B MAX " b-max
     display "C MIN " c-min
@@ -209,99 +253,190 @@ main.
 
     goback.
 
+define-source-equation.
+    *> Construct A from the source parameters.
+    *> J = c*((M+F)-(CM+CF))/2.
+    *> Reciprocal internal and inverse pair transfer.
+
+    compute half-counter = counter-gain / 2
+
+    compute source-a(1, 1) =
+        0 - pair-gain - half-counter
+    compute source-a(1, 2) =
+        pair-gain - half-counter
+    compute source-a(1, 3) = half-counter
+    compute source-a(1, 4) = half-counter
+
+    compute source-a(2, 1) =
+        pair-gain - half-counter
+    compute source-a(2, 2) =
+        0 - pair-gain - half-counter
+    compute source-a(2, 3) = half-counter
+    compute source-a(2, 4) = half-counter
+
+    compute source-a(3, 1) = half-counter
+    compute source-a(3, 2) = half-counter
+    compute source-a(3, 3) =
+        0 - pair-gain - half-counter
+    compute source-a(3, 4) =
+        pair-gain - half-counter
+
+    compute source-a(4, 1) = half-counter
+    compute source-a(4, 2) = half-counter
+    compute source-a(4, 3) =
+        pair-gain - half-counter
+    compute source-a(4, 4) =
+        0 - pair-gain - half-counter.
+
+extract-sid.
+    *> Structural extraction from one source artifact.
+    *> SID does not independently redefine coupling.
+    perform varying i from 1 by 1 until i > 4
+        perform varying j from 1 by 1 until j > 4
+            move source-a(i, j) to sid-a(i, j)
+        end-perform
+    end-perform.
+
+validate-source-matrix.
+    *> Row closure and column conservation.
+    *> Zero row sums: uniform state is stationary.
+    *> Zero column sums: total T is conserved.
+    move 0 to matrix-residual
+
+    perform varying i from 1 by 1 until i > 4
+        move 0 to row-sum
+        move 0 to column-sum
+
+        perform varying j from 1 by 1 until j > 4
+            compute row-sum =
+                row-sum + source-a(i, j)
+
+            compute column-sum =
+                column-sum + source-a(j, i)
+        end-perform
+
+        compute matrix-residual =
+            function max(
+                matrix-residual,
+                function abs(row-sum),
+                function abs(column-sum)
+            )
+    end-perform.
+
 load-state.
     perform varying j from 1 by 1 until j > 4
         move x(j) to d-input(j)
     end-perform.
 
-construct-coupling.
+evaluate-ped.
+    *> PED power and selected evaluation potential.
+    compute ped-power =
+        (x(1) * x(1) + x(2) * x(2)) / 2
+
+    compute ped-eval =
+        function cos(x(2)) +
+        function sin(x(3)) * function sin(x(3))
+
+    *> State-dependent positive modulation.
+    compute ped-gain =
+        1 +
+        power-weight *
+        (ped-power / (1 + ped-power)) +
+        eval-weight *
+        (ped-eval /
+        (1 + function abs(ped-eval)))
+
+    compute effective-pair-gain =
+        pair-gain * ped-gain
+
+    compute effective-counter-gain =
+        counter-gain * ped-gain
+
     compute active-mean =
         (x(1) + x(2)) / 2
 
     compute counter-mean =
         (x(3) + x(4)) / 2
 
-    *> PED-modulated inverse bipolar transfer.
     compute pair-transfer =
         effective-counter-gain *
         (active-mean - counter-mean).
 
-sid-construction.
-    *> Equation-first structural reconstruction.
-    *> All four channels share PED-modulated gains.
+construct-ped-slice.
+    *> PED generates velocity from extracted SID A.
+    *> No separately hard-coded four-channel equations.
 
-    compute sid-next(1) =
-        x(1) + step-size *
-        (effective-pair-gain * (x(2) - x(1))
-        - pair-transfer)
+    perform varying i from 1 by 1 until i > 4
+        move 0 to velocity(i)
 
-    compute sid-next(2) =
-        x(2) + step-size *
-        (effective-pair-gain * (x(1) - x(2))
-        - pair-transfer)
+        perform varying j from 1 by 1 until j > 4
+            compute velocity(i) =
+                velocity(i) +
+                sid-a(i, j) * x(j)
+        end-perform
 
-    compute sid-next(3) =
-        x(3) + step-size *
-        (effective-pair-gain * (x(4) - x(3))
-        + pair-transfer)
+        compute velocity(i) =
+            ped-gain * velocity(i)
 
-    compute sid-next(4) =
-        x(4) + step-size *
-        (effective-pair-gain * (x(3) - x(4))
-        + pair-transfer).
-
-ped-construction.
-    *> PED generates the four-channel dynamic slice.
-    *> Power and Evaluation now affect the update.
-
-    compute velocity(1) =
-        effective-pair-gain * (x(2) - x(1))
-        - pair-transfer
-
-    compute velocity(2) =
-        effective-pair-gain * (x(1) - x(2))
-        - pair-transfer
-
-    compute velocity(3) =
-        effective-pair-gain * (x(4) - x(3))
-        + pair-transfer
-
-    compute velocity(4) =
-        effective-pair-gain * (x(3) - x(4))
-        + pair-transfer
-
-    perform varying j from 1 by 1 until j > 4
-        compute d-delta(j) =
-            step-size * velocity(j)
+        compute d-delta(i) =
+            step-size * velocity(i)
     end-perform.
 
-d-kernel.
-    perform varying j from 1 by 1 until j > 4
-        compute d-output(j) =
-            d-input(j) + d-delta(j)
+shared-d-kernel.
+    *> Shared SID.D / PED.D numerical realization.
+    perform varying i from 1 by 1 until i > 4
+        compute d-output(i) =
+            d-input(i) + d-delta(i)
+    end-perform.
+
+reconstruct-source.
+    *> Direct source-equation reconstruction.
+    *> Separate matrix data path for conformance.
+    *> Not an independent symbolic proof.
+
+    perform varying i from 1 by 1 until i > 4
+        move 0 to reference-x(i)
+
+        perform varying j from 1 by 1 until j > 4
+            compute reference-x(i) =
+                reference-x(i) +
+                source-a(i, j) * x(j)
+        end-perform
+
+        compute reference-x(i) =
+            x(i) + step-size *
+            ped-gain * reference-x(i)
     end-perform.
 
 invariant-check.
+    *> B, C and T from shared D output.
     compute b-value =
         d-output(1) - d-output(2)
+
     compute c-value =
         d-output(3) + d-output(4)
+
     compute t-value =
         d-output(1) + d-output(2) +
         d-output(3) + d-output(4)
 
+    *> Same diagnostics from source reconstruction.
     compute b-direct =
-        sid-next(1) - sid-next(2)
+        reference-x(1) - reference-x(2)
+
     compute c-direct =
-        sid-next(3) + sid-next(4)
+        reference-x(3) + reference-x(4)
+
     compute t-direct =
-        sid-next(1) + sid-next(2) +
-        sid-next(3) + sid-next(4)
+        reference-x(1) + reference-x(2) +
+        reference-x(3) + reference-x(4)
 
     compute b-residual =
         function abs(b-value - b-direct)
+
     compute c-residual =
         function abs(c-value - c-direct)
+
     compute t-residual =
         function abs(t-value - t-direct)
 
@@ -327,16 +462,16 @@ q-check.
     move 1 to q-pass
     move 0 to state-residual
 
-    perform varying j from 1 by 1 until j > 4
+    perform varying i from 1 by 1 until i > 4
         compute state-residual =
             function max(
                 state-residual,
                 function abs(
-                    sid-next(j) - d-output(j)
+                    reference-x(i) - d-output(i)
                 )
             )
 
-        if function abs(d-output(j)) > state-bound
+        if function abs(d-output(i)) > state-bound
             move 0 to q-pass
         end-if
     end-perform
@@ -363,14 +498,33 @@ q-check.
     end-if.
 
 update-ranges.
-    compute b-min = function min(b-min, b-value)
-    compute b-max = function max(b-max, b-value)
-    compute c-min = function min(c-min, c-value)
-    compute c-max = function max(c-max, c-value)
-    compute t-min = function min(t-min, t-value)
-    compute t-max = function max(t-max, t-value).
+    *> Explicit comparisons avoid MIN/MAX reporting
+    *> anomalies seen in earlier online runs.
+    if b-value < b-min
+        move b-value to b-min
+    end-if
+    if b-value > b-max
+        move b-value to b-max
+    end-if
+
+    if c-value < c-min
+        move c-value to c-min
+    end-if
+    if c-value > c-max
+        move c-value to c-max
+    end-if
+
+    if t-value < t-min
+        move t-value to t-min
+    end-if
+    if t-value > t-max
+        move t-value to t-max
+    end-if.
 
 detect-cycle.
+    *> Compare each admitted state with all earlier
+    *> states separated by at least two steps.
+
     perform varying history-index from 1 by 1
         until history-index > history-count
 
@@ -409,6 +563,7 @@ detect-cycle.
                 end-if
 
                 compute earlier-step = history-index - 1
+
                 display "CYCLE RETURN AT STEP " n
                 display "  EARLIER STEP " earlier-step
                 display "  LENGTH " candidate-length
@@ -416,29 +571,6 @@ detect-cycle.
             end-if
         end-if
     end-perform.
-
-evaluate-ped.
-    *> Canonical active power and selected potential.
-    compute ped-power =
-        (x(1) * x(1) + x(2) * x(2)) / 2
-
-    compute ped-eval =
-        function cos(x(2)) +
-        function sin(x(3)) * function sin(x(3))
-
-    *> Bounded positive PED modulation.
-    compute ped-gain =
-        1 +
-        power-weight *
-        (ped-power / (1 + ped-power)) +
-        eval-weight *
-        (ped-eval / (1 + function abs(ped-eval)))
-
-    compute effective-pair-gain =
-        pair-gain * ped-gain
-
-    compute effective-counter-gain =
-        counter-gain * ped-gain.
 
 show-state.
     display "STEP " n
@@ -448,6 +580,10 @@ show-state.
     display " CF " x(4)
     display " P  " ped-power
     display " V  " ped-eval
+    display " PED GAIN " ped-gain
+    display " PAIR GAIN " effective-pair-gain
+    display " COUNTER GAIN " effective-counter-gain
+    display " BIPOLAR TRANSFER " pair-transfer
     display " B  " b-value
     display " C  " c-value
     display " T  " t-value
@@ -455,9 +591,5 @@ show-state.
     display " COUNTER BALANCE " counter-balance
     display " BIPOLAR BALANCE " bipolar-balance
     display " TOTAL DRIFT " total-drift
-    display " PED GAIN " ped-gain
-    display " PAIR GAIN " effective-pair-gain
-    display " COUNTER GAIN " effective-counter-gain
-    display " BIPOLAR TRANSFER " pair-transfer
     display " R  " state-residual
     display " Q: ADMITTED".

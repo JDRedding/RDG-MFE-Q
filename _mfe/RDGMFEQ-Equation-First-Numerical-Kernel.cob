@@ -1,4 +1,4 @@
->>SOURCE FORMAT FREE
+       >>SOURCE FORMAT FREE
 identification division.
 program-id. RDGMFEQ.
 
@@ -159,6 +159,7 @@ main.
     perform define-source-equation
     perform extract-sid
     perform validate-source-matrix
+    perform show-source
 
     display "RDGMFEQ EQUATION-FIRST BIPOLAR TEST"
     display "SOURCE: E' = E + H*G(E)*A*E"
@@ -321,6 +322,37 @@ validate-source-matrix.
                 function abs(row-sum),
                 function abs(column-sum)
             )
+    end-perform.
+
+show-source.
+    display " "
+    display "SOURCE PARAMETERS"
+    display "STEP SIZE " step-size
+    display "PAIR GAIN " pair-gain
+    display "COUNTER GAIN " counter-gain
+    display "POWER WEIGHT " power-weight
+    display "EVAL WEIGHT " eval-weight
+    display "TOLERANCE " tolerance
+    display "CYCLE TOLERANCE " cycle-tolerance
+    display "STATE BOUND " state-bound
+    display "TOTAL BOUND " total-bound
+
+    display " "
+    display "SOURCE MATRIX A"
+    perform varying i from 1 by 1 until i > 4
+        perform varying j from 1 by 1 until j > 4
+            display "A(" i "," j ") = "
+                source-a(i, j)
+        end-perform
+    end-perform
+
+    display " "
+    display "SID MATRIX"
+    perform varying i from 1 by 1 until i > 4
+        perform varying j from 1 by 1 until j > 4
+            display "SID(" i "," j ") = "
+                sid-a(i, j)
+        end-perform
     end-perform.
 
 load-state.
@@ -573,23 +605,73 @@ detect-cycle.
     end-perform.
 
 show-state.
+    display " "
     display "STEP " n
-    display " M  " x(1)
-    display " F  " x(2)
-    display " CM " x(3)
-    display " CF " x(4)
-    display " P  " ped-power
-    display " V  " ped-eval
-    display " PED GAIN " ped-gain
-    display " PAIR GAIN " effective-pair-gain
-    display " COUNTER GAIN " effective-counter-gain
-    display " BIPOLAR TRANSFER " pair-transfer
-    display " B  " b-value
-    display " C  " c-value
-    display " T  " t-value
-    display " MF BALANCE " pair-balance
-    display " COUNTER BALANCE " counter-balance
-    display " BIPOLAR BALANCE " bipolar-balance
-    display " TOTAL DRIFT " total-drift
-    display " R  " state-residual
-    display " Q: ADMITTED".
+
+    display "M " x(1)
+    display "F " x(2)
+    display "COUNTER M " x(3)
+    display "COUNTER F " x(4)
+
+    display " "
+    display "PED"
+    display "POWER " ped-power
+    display "EVALUATION " ped-eval
+    display "PED GAIN " ped-gain
+    display "EFFECTIVE PAIR GAIN "
+        effective-pair-gain
+    display "EFFECTIVE COUNTER GAIN "
+        effective-counter-gain
+
+    display " "
+    display "COUPLING"
+    display "ACTIVE MEAN " active-mean
+    display "COUNTER MEAN " counter-mean
+    display "BIPOLAR TRANSFER " pair-transfer
+
+    display " "
+    display "DYNAMIC SLICE"
+    perform varying j from 1 by 1 until j > 4
+        display "VELOCITY(" j ") " velocity(j)
+    end-perform
+
+    display " "
+    display "SHARED D"
+    perform varying j from 1 by 1 until j > 4
+        display "D INPUT(" j ") " d-input(j)
+        display "D DELTA(" j ") " d-delta(j)
+        display "D OUTPUT(" j ") " d-output(j)
+    end-perform
+
+    display " "
+    display "SOURCE RECONSTRUCTION"
+    perform varying j from 1 by 1 until j > 4
+        display "REFERENCE(" j ") " reference-x(j)
+    end-perform
+
+    display " "
+    display "B C T"
+    display "B " b-value
+    display "C " c-value
+    display "T " t-value
+    display "B DIRECT " b-direct
+    display "C DIRECT " c-direct
+    display "T DIRECT " t-direct
+
+    display " "
+    display "BALANCE"
+    display "MF BALANCE " pair-balance
+    display "COUNTER BALANCE " counter-balance
+    display "BIPOLAR BALANCE " bipolar-balance
+
+    display " "
+    display "Q VALIDATION"
+    display "B RESIDUAL " b-residual
+    display "C RESIDUAL " c-residual
+    display "T RESIDUAL " t-residual
+    display "STATE RESIDUAL " state-residual
+    display "TOTAL DRIFT " total-drift
+    display "MAX TOTAL DRIFT " max-total-drift
+    display "Q PASS " q-pass
+    display "ADMITTED COUNT " admitted
+    display "REJECTED COUNT " rejected.

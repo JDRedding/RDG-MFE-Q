@@ -1,4 +1,5 @@
 >>SOURCE FORMAT FREE
+*> SOURCE EQUATION: Milestone 1: Working numerical baseline
 identification division.
 program-id. RDGMFEQ.
 
@@ -10,7 +11,7 @@ repository.
 data division.
 working-storage section.
 
-*> SOURCE EQUATION:
+*> SOURCE EQUATION: 
 *> E(next) = E + h * g(E) * A * E
 *> E = (M, F, CM, CF)
 *> MF and counter-MF are internally reciprocal.

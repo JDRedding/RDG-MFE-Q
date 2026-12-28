@@ -1,4 +1,4 @@
-       >>SOURCE FORMAT FREE
+>>SOURCE FORMAT FREE
 identification division.
 program-id. RDGMFEQ.
 

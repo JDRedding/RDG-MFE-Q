@@ -1,5 +1,5 @@
 >>SOURCE FORMAT FREE
-*> SOURCE EQUATION: Milestone 1: Working numerical baseline
+*> Milestone 1: Working numerical baseline
 identification division.
 program-id. RDGMFEQ.
 
